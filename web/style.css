@@ -60,3 +60,6 @@ code { font-size: 15px; background: #eef; padding: 1px 4px; border-radius: 3px; 
   body { font-size: 17px; } h1 { font-size: 44px; } .lede { font-size: 19px; }
   .grid { grid-template-columns: 1fr; } .say { font-size: 20px; }
 }
+
+table.wiring td { white-space: normal; text-align: left; }
+table.wiring td:first-child { white-space: nowrap; font-weight: 600; }
