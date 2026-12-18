@@ -1,12 +1,14 @@
 import { Composition, staticFile } from "remotion";
-import { Demo, DemoProps, FPS, OUTRO, SCENES, SceneData } from "./Demo";
+import { Demo, DemoProps, ORDER, OUTRO, SceneData, TAIL } from "./Demo";
+import { FPS, wend } from "./kit";
+
+const LIVE = new Set([1, 3, 4]);
+const get = <T,>(f: string) => fetch(staticFile(f)).then((r) => r.json() as Promise<T>);
 
 const load = async (n: number): Promise<SceneData> => {
-  const [rec, words] = await Promise.all([
-    fetch(staticFile(`events-${n}.json`)).then((r) => r.json() as Promise<Omit<SceneData, "n" | "words" | "frames">>),
-    fetch(staticFile(`words-${n}.json`)).then((r) => r.json() as Promise<SceneData["words"]>),
-  ]);
-  return { n, ...rec, words, frames: Math.ceil(rec.length * FPS) };
+  const words = await get<SceneData["words"]>(`words-${n}.json`);
+  const rec = LIVE.has(n) ? await get<NonNullable<SceneData["rec"]>>(`events-${n}.json`) : undefined;
+  return { n, words, rec, frames: Math.ceil((wend(words) + TAIL) * FPS) };
 };
 
 export const Root: React.FC = () => (
@@ -17,10 +19,10 @@ export const Root: React.FC = () => (
     width={1920}
     height={1080}
     durationInFrames={1}
-    defaultProps={{ scenes: [] } as DemoProps}
+    defaultProps={{ scenes: [], data: null } as unknown as DemoProps}
     calculateMetadata={async () => {
-      const scenes = await Promise.all(SCENES.map(load));
-      return { props: { scenes }, durationInFrames: scenes.reduce((a, s) => a + s.frames, 0) + OUTRO * FPS };
+      const [scenes, results, facts] = await Promise.all([Promise.all(ORDER.map(load)), get("results.json"), get("facts.json")]);
+      return { props: { scenes, data: { results, facts } } as DemoProps, durationInFrames: scenes.reduce((a, s) => a + s.frames, 0) + Math.round(OUTRO * FPS) };
     }}
   />
 );

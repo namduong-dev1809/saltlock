@@ -1,20 +1,21 @@
+// v3: LIVE scenes only (1, 3, 4). No camera events: the overlay layer places boxes and labels from rects/marks/say events.
 // Record the live site, one clip per narration part, with actions timed to the narration's word timings.
 // Xvfb 2560x1440 + Chrome --kiosk + ffmpeg x11grab 30 fps. Mouse and keys go through the DevTools protocol.
 // Usage (site served on :8765, voice.py run first): node submission/video/record.mjs [part ...]
 // Output: submission/video/rec/scene-N.mp4 and events-N.json
-//   events: {t (s in the clip), type: focus|click|move|reset, x, y, rect: [x, y, w, h] in screen px}
+//   events: {t (s from first narration word), type: rects|mark|say|click|move}; lag = seconds of video before t=0
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const REC = new URL('./rec/', import.meta.url).pathname;
 const BASE = 'http://localhost:8765/';
-const W = 2560, H = 1440, DSF = 1.5, DISPLAY = ':97', PORT = 9342, TAIL = 0.6;
+const W = 2560, H = 1440, VW = +(process.env.VW || 1740), DSF = W / VW, DISPLAY = ':97', PORT = 9233, TAIL = 0.6;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const xvfb = spawn('Xvfb', [DISPLAY, '-screen', '0', `${W}x${H}x24`, '-nolisten', 'tcp'], { stdio: 'ignore' });
 await sleep(800);
 const chrome = spawn('google-chrome', ['--ozone-platform=x11', '--kiosk', '--hide-scrollbars', `--window-size=${Math.round(W / DSF)},${Math.round(H / DSF)}`, '--window-position=0,0', `--force-device-scale-factor=${DSF}`,
-  `--remote-debugging-port=${PORT}`, '--user-data-dir=/tmp/claude-1000/s/465999549228/scratchpad/kiosk', '--no-first-run',
+  `--remote-debugging-port=${PORT}`, '--user-data-dir=/tmp/claude-1000/s/373429925655/scratchpad/genhacks-kiosk', '--no-first-run',
   '--no-default-browser-check', '--disable-infobars', '--hide-crash-restore-bubble', '--password-store=basic',
   '--disable-features=Translate', 'about:blank'], { stdio: 'ignore', env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'WAYLAND_DISPLAY')), DISPLAY } });
 let ff = null;
@@ -54,8 +55,23 @@ const rectOf = async el => {
   return r;
 };
 const toScreen = r => r.map(v => Math.round(v * DSF));
-const focus = async (el, pad = 16) => { const r = await rectOf(el); events.push({ t: now(), type: 'focus', rect: toScreen([r[0] - pad, r[1] - pad, r[2] + 2 * pad, r[3] + 2 * pad]) }); };
-const reset = () => events.push({ t: now(), type: 'reset' });
+// Named element rects (screen px) so the overlay layer can place boxes and labels. Call again after every scroll.
+const RECTS = { say: '#say', chart: '#chart', figure: '.chart', board: '.board', side: '.side', compare: '.compare', cSaltS: '#cSaltS', cSaltF: '#cSaltF', cUseS: '#cUseS', cUseF: '#cUseF', station: '#station', faults: '#faults', ledFault: '#ledFault', tank: '#tankText' };
+const snap = async () => {
+  const rects = {};
+  for (const [k, sel] of Object.entries(RECTS)) { const r = await js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()`); if (r) rects[k] = toScreen(r); }
+  events.push({ t: now(), type: 'rects', rects });
+};
+const mark = name => events.push({ t: now(), type: 'mark', name });
+// Two fixed vantage points, reached by an instant scroll (a hard cut on screen): A = say line + chart + whole board,
+// B = board + fault buttons + operator buttons + the two-pump comparison. The overlay crops the clip to its top 1253 rows.
+let Y = {};
+const vantages = async () => {
+  const top = sel => js(`document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top`);
+  const a = await js('scrollY');
+  Y = { A: a + await top('#say') - 20 / DSF, B: a + await top('#faults') - 100 / DSF };
+};
+const go = async v => { const t1 = now(); await js(`scrollTo({top:${Y[v]},behavior:'instant'})`); await sleep(120); await snap(); mark('view-' + v); events.slice(-2).forEach(e => { e.t = t1 + 0.02; }); }; // events stamped at the scroll, not after it
 const moveTo = async (x, y, ms = 450) => {
   const [x0, y0] = mouse, steps = Math.max(8, Math.round(ms / 16));
   for (let i = 1; i <= steps; i++) {
@@ -67,18 +83,17 @@ const moveTo = async (x, y, ms = 450) => {
   }
   mouse = [x, y];
 };
-const click = async (el, { focusAfter = true } = {}) => {
-  await js(`${el}.scrollIntoView({block:'nearest',behavior:'smooth'})`); await sleep(350);
-  const r = await rectOf(el), x = r[0] + r[2] / 2, y = r[1] + r[3] / 2;
-  if (focusAfter) events.push({ t: now(), type: 'focus', rect: toScreen([r[0] - 120, r[1] - 60, r[2] + 240, r[3] + 120]) });
-  await moveTo(x, y);
+const click = async el => {
+  const y = await rectOf(el);
+  if (y[1] < 0 || y[1] + y[3] > H / DSF) { await js(`${el}.scrollIntoView({block:'nearest',behavior:'instant'})`); await sleep(120); await snap(); }
+  const r = await rectOf(el), x = r[0] + r[2] / 2, yy = r[1] + r[3] / 2;
+  await moveTo(x, yy);
   await sleep(120);
-  events.push({ t: now(), type: 'click', x: Math.round(x * DSF), y: Math.round(y * DSF) });
-  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+  events.push({ t: now(), type: 'click', x: Math.round(x * DSF), y: Math.round(yy * DSF) });
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y: yy, button: 'left', clickCount: 1 });
   await sleep(90);
-  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y: yy, button: 'left', clickCount: 1 });
 };
-const scrollTo = async (el, block = 'start', ms = 900) => { await js(`${el}.scrollIntoView({block:'${block}',behavior:'smooth'})`); await sleep(ms); };
 const open = async (q = "") => { await send("Page.navigate", { url: `${BASE}?v=${Date.now()}&${q}` }); await sleep(1800); };
 
 const $ = s => `document.querySelector(${JSON.stringify(s)})`;
@@ -89,106 +104,66 @@ const riverUs = async () => +((await js(`document.getElementById('tankCaption').
 const until = async (cond, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await js(cond)) return; await sleep(50); } throw new Error(`timeout: ${cond}`); };
 const salty = async (min = 2500) => { const end = Date.now() + 20000; while (await riverUs() < min) { if (Date.now() > end) throw new Error('river never salty'); await sleep(40); } };
 const sayHas = s => `document.getElementById('say').textContent.includes(${JSON.stringify(s)})`;
-const device = async () => { await js(`scrollTo(0, document.querySelector('.toolbar').getBoundingClientRect().top + scrollY - 12)`); await sleep(200); };
+const device = async () => { await js(`scrollTo({top: document.querySelector('.toolbar').getBoundingClientRect().top + scrollY - 12, behavior: 'instant'})`); await sleep(200); await vantages(); };
+const speed = n => js(`${$(`[data-speed="${n}"]`)}.click()`);
 
+// LIVE scenes only: moments where a real input change produces a real output change. Events are in seconds from the first narration word.
 const SCENES = {
-  1: { // hook: bucket while salty -> lock
-    setup: async () => { await open('river=0'); await device(); await salty(); await js(`${$('[data-speed="0"]')}.click()`); },
-    run: async () => {
-      await focus($('.grid'), 10);
-      await at('bucket', 0, 1.0);
-      await click(btn('Put probe in a bucket'));
-      await click($('[data-speed="1"]'), { focusAfter: false });
-      await until(sayHas('Pump locked')); await focus($('#say'), 20);
-      await at('ordinary', 0, 0.6); await focus($('.compare'), 20);
-      await at('SaltLock', 0, 0.3); reset();
+  1: { // hook: the pump has just refused (probe in tap water while the river is salty). Recording starts at the lock.
+    setup: async () => {
+      await open('river=0'); await device(); await salty(); await speed(0);
+      await click(btn('Put probe in a bucket of tap water')); await speed(1);
+      await until(sayHas('Pump locked'));
+      await moveTo(40, 700, 60);
+      await js(`scrollTo({top:${Y.A},behavior:'instant'})`); await sleep(150);
     },
-  },
-  2: {
-    setup: async () => { await open(''); },
-    run: async () => {
-      await focus($('.hero h1'), 30);
-      await at('real', 0, 0.3); await focus($('.proof'), 20);
-      await at('fifteen', 0, 0.8); await scrollTo($('.toolbar'), 'start', 1200); reset();
-      await at('gauge', 0, 0.6); await focus($('#station'), 30);
-    },
+    run: async () => { await snap(); mark('view-A'); },
   },
   3: {
     setup: async () => { await open('river=0'); await device(); },
     run: async () => {
-      reset();
-      await at('Cooper', 0, 0.3); await focus($('#station'), 30);
-      await at('dark', 0, 0.3); await focus($('.chart'), 10);
-      await at('Green', 0, 0.3); await focus($('.chart'), 10);
-      await at('forecast', 0, 0.6); reset();
-      await at('tells', 0, 0.3); await focus($('#say'), 20);
-      await at('Next', 0, 0.3); await focus($('.compare'), 20);
-      await at('salt', 1, 0.6); await focus(`document.getElementById('cSaltF').parentElement`, 30);
+      await snap(); mark('view-T'); // toolbar view: station name, chart. The board below is masked by the overlay
+      await at('Twice', 0, 0.3); await go('A');
+      await at('Next', 0, 0.3); await go('B');
     },
   },
   4: {
-    setup: async () => { await open('river=0'); await device(); },
+    setup: async () => { await open('river=0'); await device(); await js(`scrollTo({top:${Y.A},behavior:'instant'})`); await sleep(150); },
     run: async () => {
-      await focus($('.grid'), 10);
-      await at('Cut', 0, 1.0);
-      await click(btn('Cut the cable'));
-      await sleep(400); await focus($('#say'), 20);
-      await at('unlocks', 0, 1.0);
-      await click(btn('Probe OK'));
-      await until(`!${sayHas('Pump locked')}`); await focus($('.grid'), 10);
-      await at('tap', 0, 1.0);
-      await salty(); await js(`${$('[data-speed="0"]')}.click()`);
-      await click(btn('Put probe in a bucket'));
-      await click($('[data-speed="1"]'), { focusAfter: false });
-      await until(sayHas('Pump locked')); await focus($('#say'), 20);
-      await at('checks', 0, 0.8);
-      await click(btn('Probe OK'));
-      await at('reset', 0, 0.9);
-      await click(btn('Press RESET'));
-      await sleep(500); await focus($('.grid'), 10);
-      await at('fouling', 0, 0.8);
-      await click(btn('Foul the probe'));
-      await at('standard', 0, 1.2);
-      await click(btn('Weekly check'));
-      await until(sayHas('CAL FAILED') + `||${sayHas('misread')}`); await focus($('#say'), 20);
-    },
-  },
-  5: {
-    setup: async () => { await open(''); await js(`${$('#results')}.scrollIntoView()`); await sleep(400); },
-    run: async () => {
-      await focus($('#resultsIntro'), 20);
-      await at('Sixteen', 0, 0.6); await focus(`document.querySelector('#resultsBody table tr:nth-child(2)')`, 10);
-      await at('Usable', 0, 0.3); await focus(`document.querySelector('#resultsBody table tr:nth-child(3)')`, 10);
-      await at('empty', 0, 0.3); await focus(`document.querySelector('#resultsBody table')`, 10);
-      await at('ninety', 0, 0.6); await focus(`document.querySelector('#resultsBody .note')`, 20);
-      await at('injected', 0, 0.9); await scrollTo(`document.querySelectorAll('#resultsBody table')[1]`, 'center', 900); await focus(`document.querySelectorAll('#resultsBody table')[1]`, 10);
-      await at('tap', 0, 0.3); await focus(`[...document.querySelectorAll('#resultsBody tr')].find(r=>r.textContent.includes('bucket'))`, 10);
-    },
-  },
-  6: {
-    setup: async () => { await open(''); await js(`${$('#how')}.scrollIntoView()`); await sleep(400); },
-    run: async () => {
-      await focus($('#how ol'), 20);
-      await at('three', 0, 0.3); await focus(`document.querySelector('#how ol').nextElementSibling`, 20);
-      await at('tidal', 0, 0.6); await focus(`document.querySelectorAll('#how ol li')[1]`, 20);
-    },
-  },
-  7: {
-    setup: async () => { await open(''); await js(`${$('#limits')}.scrollIntoView({block:'center'})`); await sleep(400); },
-    run: async () => {
-      await focus($('#limits'), 20);
-      await at('SaltLock', 0, 0.9); await scrollTo($('.hero'), 'start', 900); await focus($('.hero'), 20);
+      await snap(); mark('view-A');
+      await at('Cut', 0, 1.6); await go('B');
+      await click(btn('Cut the cable')); mark('cut');
+      await sleep(900); await go('A'); await until(sayHas('Pump locked'), 8000); mark('cut-locked');
+      await at('unlocks', 0, 1.8); await go('B');
+      await click(btn('Probe OK')); mark('ok');
+      await sleep(500); await go('A'); await until(`!${sayHas('Pump locked')}`); mark('unlocked');
+      await at('tap', 0, 0.2); await salty(); await speed(0); await go('B');
+      await click(btn('Put probe in a bucket of tap water')); mark('bucket');
+      await speed(1); await sleep(300); await go('A'); await until(sayHas('Pump locked')); mark('bucket-locked');
+      await at('checks', 0, 1.6); await go('B');
+      await click(btn('Probe OK')); mark('ok2');
+      await at('reset', 0, 1.0);
+      await click(btn('Press RESET')); mark('reset');
+      await sleep(700); await go('A');
+      await at('fouling', 0, 1.6); await go('B');
+      await click(btn('Foul the probe')); mark('foul');
+      await sleep(900); await go('A');
+      await at('standard', 0, 1.8); await go('B');
+      await click(btn('Weekly check')); mark('cal');
+      await sleep(600); await go('A');
+      await until(sayHas('CAL FAILED') + `||${sayHas('misread')}`); mark('cal-failed');
     },
   },
 };
-const want = process.argv.slice(2).map(Number);
+const shotArg = process.argv.find(a => a.startsWith('--shot='))?.slice(7);
+const want = process.argv.slice(2).filter(a => !a.startsWith('--')).map(Number);
 for (const [n, scene] of Object.entries(SCENES)) {
   if (want.length && !want.includes(+n)) continue;
   words = JSON.parse(readFileSync(`${REC}words-${n}.json`, 'utf8'));
   const length = words.at(-1).t + words.at(-1).d + TAIL;
   events = [];
   await scene.setup();
-  await moveTo(W / 2 / DSF + 200, H / 2 / DSF + 150, 50);
+  if (shotArg) { await snap(); console.log(JSON.stringify(events.at(-1).rects)); const sh = await js('[document.documentElement.scrollHeight, scrollY]'); console.log(sh); const r = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(shotArg.replace('.png', `-${n}.png`), Buffer.from(r.result.data, 'base64')); continue; }
   events = [];
   ff = spawn('ffmpeg', ['-hide_banner', '-y', '-f', 'x11grab', '-draw_mouse', '0', '-video_size', `${W}x${H}`, '-framerate', '30',
     '-i', DISPLAY, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', `${REC}scene-${n}.mp4`],
@@ -200,14 +175,17 @@ for (const [n, scene] of Object.entries(SCENES)) {
   for (let i = 0; i < 100 && !start; i++) { await sleep(20); start = +(log.match(/start: (\d+\.\d+)/) || [])[1]; }
   if (!start) throw new Error(`scene ${n}: ffmpeg did not start\n${log}`);
   t0 = Date.now();
-  const lag = t0 / 1000 - start; // seconds of video before t0
+  const lag = t0 / 1000 - start; // seconds of video before t0: the overlay trims them
+  let watching = true, lastSay = '';
+  const watch = (async () => { while (watching) { const s = await js(`document.getElementById('say').textContent`); if (s !== lastSay) { lastSay = s; events.push({ t: now(), type: 'say', text: s }); } await sleep(100); } })();
   await scene.run();
   const left = length * 1000 - (Date.now() - t0);
   if (left > 0) await sleep(left);
+  watching = false; await watch;
   ff.stdin.end('q');
   await new Promise(r => ff.on('close', r));
-  const out = events.map(e => ({ ...e, t: +(e.t + lag).toFixed(3) }));
-  writeFileSync(`${REC}events-${n}.json`, JSON.stringify({ lag: +lag.toFixed(3), length: +(length + lag).toFixed(3), events: out }));
+  events.forEach(e => { e.t = +e.t.toFixed(3); });
+  writeFileSync(`${REC}events-${n}.json`, JSON.stringify({ lag: +lag.toFixed(3), length: +length.toFixed(3), width: W, height: H, events }));
   console.log(`scene ${n}: ${length.toFixed(1)}s voice, lag ${lag.toFixed(2)}s, ${events.length} events`);
 }
 ws.close();

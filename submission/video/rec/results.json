@@ -1,0 +1,315 @@
+{
+ "limitUs": 700,
+ "tankL": 1000,
+ "pumpLph": 1000,
+ "demandLph": 10,
+ "seed": 2612,
+ "nTrain": 20,
+ "nHeldout": 20,
+ "watchdog": {
+  "dropoutRatio": 6,
+  "dropoutFromLimits": 2
+ },
+ "heldout": {
+  "saltyL": {
+   "saltlock": 16005,
+   "floatSwitch": 1016651
+  },
+  "usableH": {
+   "saltlock": 91474.75,
+   "floatSwitch": 43451.75
+  },
+  "overLimitH": {
+   "saltlock": 1121.25,
+   "floatSwitch": 110496.75
+  },
+  "emptyH": {
+   "saltlock": 61352.5,
+   "floatSwitch": 0.0
+  },
+  "knownH": 153948.5,
+  "stationMonths": 210.72670280332895,
+  "forecast": {
+   "n": 14586231,
+   "acc": 0.9430574284679846,
+   "majorityAcc": 0.8713557357483233
+  },
+  "falseTrips": 35,
+  "faults": {
+   "open": {
+    "n": 400,
+    "detected": 399,
+    "meanLatencyH": 0.09323308270676692,
+    "saltyLWith": 0,
+    "saltyLWithout": 0,
+    "saltyLNoFault": 2002
+   },
+   "air": {
+    "n": 400,
+    "detected": 399,
+    "meanLatencyH": 0.09323308270676692,
+    "saltyLWith": 0,
+    "saltyLWithout": 289057,
+    "saltyLNoFault": 2002
+   },
+   "bucket": {
+    "n": 400,
+    "detected": 176,
+    "meanLatencyH": 0.0,
+    "saltyLWith": 81773,
+    "saltyLWithout": 289057,
+    "saltyLNoFault": 2002
+   },
+   "stuck": {
+    "n": 400,
+    "detected": 394,
+    "meanLatencyH": 82.20187817258883,
+    "saltyLWith": 39874,
+    "saltyLWithout": 124730,
+    "saltyLNoFault": 12852
+   },
+   "drift": {
+    "n": 400,
+    "detected": 399,
+    "meanLatencyH": 152.98919799498748,
+    "saltyLWith": 41500,
+    "saltyLWithout": 251105,
+    "saltyLNoFault": 12852
+   }
+  },
+  "faultsCaught": {
+   "n": 1200,
+   "detected": 974
+  },
+  "ration": {
+   "episodes": 125,
+   "followedByEmpty": 90,
+   "emptyOnsets": 94,
+   "warnedOnsets": 90,
+   "meanLeadH": 23.18888888888889
+  }
+ },
+ "trainFalseTrips": 5,
+ "perStation": [
+  {
+   "site": "01194750",
+   "name": "Connecticut River At Essex, CT",
+   "freshFrac": 0.65,
+   "forecastAcc": 0.9237,
+   "saltyS": 1507,
+   "saltyF": 30050,
+   "usableS": 8005.75,
+   "usableF": 4160.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "01477050",
+   "name": "Delaware River At Chester PA",
+   "freshFrac": 0.7814,
+   "forecastAcc": 0.9939,
+   "saltyS": 0,
+   "saltyF": 18552,
+   "usableS": 6849.25,
+   "usableF": 6675.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "01482100",
+   "name": "Delaware River At Del Mem Bridge At Wilmington DE",
+   "freshFrac": 0.4171,
+   "forecastAcc": 0.9734,
+   "saltyS": 360,
+   "saltyF": 49941,
+   "usableS": 4598.0,
+   "usableF": 3409.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "01483050",
+   "name": "Alloway Creek at Hancocks Bridge NJ",
+   "freshFrac": 0.143,
+   "forecastAcc": 0.9662,
+   "saltyS": 0,
+   "saltyF": 56875,
+   "usableS": 1829.25,
+   "usableF": 779.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "01483740",
+   "name": "St Jones River At Lebanon, DE",
+   "freshFrac": 0.1152,
+   "forecastAcc": 0.9608,
+   "saltyS": 8,
+   "saltyF": 67721,
+   "usableS": 1832.0,
+   "usableF": 246.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "01484080",
+   "name": "Murderkill River At Frederica, DE",
+   "freshFrac": 0.221,
+   "forecastAcc": 0.924,
+   "saltyS": 56,
+   "saltyF": 67515,
+   "usableS": 4557.25,
+   "usableF": 410.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "02110777",
+   "name": "AIW At Highway 9 At Nixons Crossroads, SC",
+   "freshFrac": 0.4378,
+   "forecastAcc": 0.9035,
+   "saltyS": 1670,
+   "saltyF": 49140,
+   "usableS": 8033.25,
+   "usableF": 1237.5,
+   "falseTrips": 9
+  },
+  {
+   "site": "021720508",
+   "name": "Cooper River Above Goose Creek, SC",
+   "freshFrac": 0.8301,
+   "forecastAcc": 0.8875,
+   "saltyS": 1221,
+   "saltyF": 15049,
+   "usableS": 8693.75,
+   "usableF": 7214.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "02198920",
+   "name": "Savannah River At GA 25, At Port Wentworth, GA",
+   "freshFrac": 0.4709,
+   "forecastAcc": 0.9255,
+   "saltyS": 864,
+   "saltyF": 47221,
+   "usableS": 8487.25,
+   "usableF": 637.25,
+   "falseTrips": 7
+  },
+  {
+   "site": "02198955",
+   "name": "Middle River At Fish Hole At Port Wentworth, GA",
+   "freshFrac": 0.1969,
+   "forecastAcc": 0.9302,
+   "saltyS": 7821,
+   "saltyF": 71302,
+   "usableS": 6329.75,
+   "usableF": 0.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "02244040",
+   "name": "St. Johns R At Buffalo Bluff Near Satsuma, FL",
+   "freshFrac": 0.3571,
+   "forecastAcc": 0.9482,
+   "saltyS": 0,
+   "saltyF": 56382,
+   "usableS": 2946.5,
+   "usableF": 3172.5,
+   "falseTrips": 0
+  },
+  {
+   "site": "02246459",
+   "name": "Cedar River At San Juan Avenue At Jacksonville, FL",
+   "freshFrac": 0.5316,
+   "forecastAcc": 0.9506,
+   "saltyS": 0,
+   "saltyF": 41030,
+   "usableS": 2610.75,
+   "usableF": 1951.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "02246518",
+   "name": "Pottsburg Crk At Us90 Nr S. Jacksonville, FL",
+   "freshFrac": 0.4243,
+   "forecastAcc": 0.9386,
+   "saltyS": 0,
+   "saltyF": 50785,
+   "usableS": 2504.0,
+   "usableF": 1528.5,
+   "falseTrips": 0
+  },
+  {
+   "site": "02301718",
+   "name": "Alafia River At US 301 At Riverview, FL",
+   "freshFrac": 0.2385,
+   "forecastAcc": 0.9728,
+   "saltyS": 118,
+   "saltyF": 67739,
+   "usableS": 2608.0,
+   "usableF": 1157.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "02310743",
+   "name": "Hunter Spr Run At Beach Lane At Crystal River FL",
+   "freshFrac": 0.7667,
+   "forecastAcc": 0.8682,
+   "saltyS": 666,
+   "saltyF": 18288,
+   "usableS": 7018.75,
+   "usableF": 4874.75,
+   "falseTrips": 0
+  },
+  {
+   "site": "073745258",
+   "name": "Cow Bayou at American Bay nr Pointe-A-LA-Hache, LA",
+   "freshFrac": 0.6435,
+   "forecastAcc": 0.9459,
+   "saltyS": 0,
+   "saltyF": 32000,
+   "usableS": 3402.25,
+   "usableF": 2644.75,
+   "falseTrips": 0
+  },
+  {
+   "site": "08041820",
+   "name": "Sabine Lk site SAB1 nr Groves, TX",
+   "freshFrac": 0.2376,
+   "forecastAcc": 0.9625,
+   "saltyS": 79,
+   "saltyF": 67246,
+   "usableS": 2836.75,
+   "usableF": 1470.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "08041910",
+   "name": "Sabine Lk site SAB2 nr Sabine Pass, TX",
+   "freshFrac": 0.1068,
+   "forecastAcc": 0.9529,
+   "saltyS": 736,
+   "saltyF": 78589,
+   "usableS": 2202.0,
+   "usableF": 184.5,
+   "falseTrips": 0
+  },
+  {
+   "site": "380356122023701",
+   "name": "Suisun Bay A Channel Marker 16 Nr Port Chicago CA",
+   "freshFrac": 0.2164,
+   "forecastAcc": 0.9667,
+   "saltyS": 203,
+   "saltyF": 58956,
+   "usableS": 3168.25,
+   "usableF": 461.25,
+   "falseTrips": 19
+  },
+  {
+   "site": "380631122032201",
+   "name": "Grizzly Bay A Suisun Slough Nr Avon CA",
+   "freshFrac": 0.1842,
+   "forecastAcc": 0.9688,
+   "saltyS": 696,
+   "saltyF": 72270,
+   "usableS": 2962.0,
+   "usableF": 1238.5,
+   "falseTrips": 0
+  }
+ ]
+}

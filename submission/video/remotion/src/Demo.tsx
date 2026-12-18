@@ -1,151 +1,50 @@
-// Recorded site clips with an easing camera that follows record.mjs focus events, a drawn cursor,
-// 2-4 word captions from edge-tts word timings, and a link outro.
+// SaltLock demo v3: seven narration scenes (LIVE / GRAPHIC / DIAGRAM), voice per scene, light editorial look, outro with links.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { loadFont } from "@remotion/google-fonts/Inter";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
+import { C, FPS, Word, fontFamily, prog, useT } from "./kit";
+import { Rec } from "./live";
+import { Data } from "./parts";
+import { Close, Hook, How, Results, SceneProps, Veto, Watchdog, What } from "./scenes";
 
-const { fontFamily } = loadFont("normal", { weights: ["600", "800"], subsets: ["latin"] });
-
-export const FPS = 30;
 export const OUTRO = 4.5; // seconds
-export const SCENES = [1, 2, 3, 4, 5, 6, 7];
-const SW = 2560, SH = 1440, W = 1920;
-const MOVE = 0.7; // seconds per camera move
-const MAX_ZOOM = 2.0;
+export const ORDER = [1, 2, 3, 4, 6, 5, 7]; // How before Results: the pill reads Problem, Demo, How, Results
+export const TAIL = 0.6; // silence after the last word
+const COMP: Record<number, React.FC<SceneProps>> = { 1: Hook, 2: What, 3: Veto, 4: Watchdog, 5: Results, 6: How, 7: Close };
 
-type Ev = { t: number; type: "focus" | "reset" | "move" | "click"; x?: number; y?: number; rect?: [number, number, number, number] };
-type Word = { t: number; d: number; w: string };
-export type SceneData = { n: number; lag: number; length: number; frames: number; events: Ev[]; words: Word[] };
-export type DemoProps = { scenes: SceneData[] };
-
-type Cam = { cx: number; cy: number; z: number };
-const FULL: Cam = { cx: SW / 2, cy: SH / 2, z: 1 };
-const ease = Easing.bezier(0.65, 0, 0.35, 1);
-
-const camFor = (e: Ev): Cam => {
-  if (e.type === "reset" || !e.rect) return FULL;
-  const [x, y, w, h] = e.rect;
-  const z = Math.max(1, Math.min(MAX_ZOOM, 0.8 * Math.min(SW / w, SH / h)));
-  return { cx: x + w / 2, cy: y + h / 2, z };
-};
-
-// Camera at time t: eases from the previous target to the latest one over MOVE seconds.
-const camera = (events: Ev[], t: number): Cam => {
-  const shots = events.filter((e) => e.type === "focus" || e.type === "reset");
-  let from = FULL, to = FULL, start = -1;
-  for (const e of shots) {
-    if (e.t > t) break;
-    from = start < 0 ? FULL : mix(from, to, ease(Math.min(1, (e.t - start) / MOVE)));
-    to = camFor(e);
-    start = e.t;
-  }
-  if (start < 0) return FULL;
-  return mix(from, to, ease(Math.min(1, (t - start) / MOVE)));
-};
-const mix = (a: Cam, b: Cam, p: number): Cam => ({ cx: a.cx + (b.cx - a.cx) * p, cy: a.cy + (b.cy - a.cy) * p, z: a.z + (b.z - a.z) * p });
-
-// Source-pixel window shown for a camera, kept inside the frame.
-const view = (c: Cam) => {
-  const vw = SW / c.z, vh = SH / c.z;
-  const x0 = Math.max(0, Math.min(SW - vw, c.cx - vw / 2));
-  const y0 = Math.max(0, Math.min(SH - vh, c.cy - vh / 2));
-  return { x0, y0, k: W / vw };
-};
-
-const Cursor: React.FC<{ events: Ev[]; t: number; v: ReturnType<typeof view> }> = ({ events, t, v }) => {
-  const moves = events.filter((e) => e.type === "move" && e.t <= t);
-  if (!moves.length) return null;
-  const m = moves[moves.length - 1];
-  const px = (m.x! - v.x0) * v.k, py = (m.y! - v.y0) * v.k;
-  const click = [...events].reverse().find((e) => e.type === "click" && e.t <= t && t - e.t < 0.5);
-  const p = click ? (t - click.t) / 0.5 : 0;
-  return (
-    <>
-      {click && (
-        <div style={{ position: "absolute", left: px - 40 * p - 10, top: py - 40 * p - 10, width: 20 + 80 * p, height: 20 + 80 * p,
-          borderRadius: "50%", border: "4px solid #c62828", opacity: 1 - p }} />
-      )}
-      <svg width="34" height="34" viewBox="0 0 24 24" style={{ position: "absolute", left: px - 4, top: py - 2, filter: "drop-shadow(0 2px 3px rgba(0,0,0,.35))" }}>
-        <path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 13.5 L19 13.5 Z" fill="#111" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    </>
-  );
-};
-
-// 2-4 word chunks. WordBoundary text has no punctuation, so a pause before the next word marks a sentence or clause end.
-const chunks = (words: Word[]) => {
-  const out: Word[][] = [];
-  let cur: Word[] = [];
-  words.forEach((w, i) => {
-    cur.push(w);
-    const next = words[i + 1];
-    const pause = next ? next.t - (w.t + w.d) > 0.12 : true;
-    if (cur.length >= 4 || pause) { out.push(cur); cur = []; }
-  });
-  if (cur.length) out.push(cur);
-  return out;
-};
-
-const Caption: React.FC<{ words: Word[]; t: number }> = ({ words, t }) => {
-  const c = chunks(words).find((g) => t >= g[0].t && t < g[g.length - 1].t + g[g.length - 1].d + 0.25);
-  if (!c) return null;
-  return (
-    <div style={{ position: "absolute", bottom: 70, width: "100%", textAlign: "center" }}>
-      <span style={{ fontFamily, fontWeight: 800, fontSize: 54, color: "#fff", background: "rgba(17,17,17,.82)", padding: "10px 26px", borderRadius: 14 }}>
-        {c.map((w) => w.w).join(" ")}
-      </span>
-    </div>
-  );
-};
-
-const Scene: React.FC<{ s: SceneData }> = ({ s }) => {
-  const f = useCurrentFrame();
-  const t = f / FPS;
-  const v = view(camera(s.events, t));
-  const words = s.words.map((w) => ({ ...w, t: w.t + s.lag }));
-  return (
-    <AbsoluteFill style={{ background: "#f7f4ee", overflow: "hidden" }}>
-      <div style={{ position: "absolute", width: SW, height: SH, transformOrigin: "0 0", transform: `scale(${v.k}) translate(${-v.x0}px, ${-v.y0}px)` }}>
-        <OffthreadVideo src={staticFile(`scene-${s.n}.mp4`)} muted style={{ width: SW, height: SH }} />
-      </div>
-      <Cursor events={s.events} t={t} v={v} />
-      <Caption words={words} t={t} />
-      <Sequence from={Math.round(s.lag * FPS)}>
-        <Audio src={staticFile(`voice-${s.n}.mp3`)} />
-      </Sequence>
-    </AbsoluteFill>
-  );
-};
+export type SceneData = { n: number; words: Word[]; rec?: Rec; frames: number };
+export type DemoProps = { scenes: SceneData[]; data: Data };
 
 const Outro: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [0, 12], [0, 1], { extrapolateRight: "clamp" });
+  const t = useT();
+  const o = prog(t, 0, 0.2);
   return (
-    <AbsoluteFill style={{ background: "#111", color: "#fff", fontFamily, alignItems: "center", justifyContent: "center", opacity: o }}>
-      <div style={{ fontSize: 110, fontWeight: 800 }}>Salt<span style={{ color: "#2e86c1" }}>Lock</span></div>
-      <div style={{ fontSize: 40, fontWeight: 600, marginTop: 18, color: "#ddd" }}>Pump fresh water, or do not pump.</div>
-      <div style={{ fontSize: 38, fontWeight: 600, marginTop: 70, lineHeight: 1.6, textAlign: "center" }}>
+    <AbsoluteFill style={{ background: C.bg, fontFamily, color: C.ink, alignItems: "center", justifyContent: "center", opacity: o }}>
+      <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 1 }}>Salt<span style={{ color: C.accent }}>Lock</span></div>
+      <div style={{ fontSize: 52, fontWeight: 600, marginTop: 24, color: C.muted }}>Pump fresh water, or do not pump.</div>
+      <div style={{ fontSize: 44, fontWeight: 600, marginTop: 70, lineHeight: 1.7, textAlign: "center" }}>
         Try it: namduong-dev1809.github.io/saltlock<br />Code: github.com/namduong-dev1809/saltlock
       </div>
-      <div style={{ fontSize: 26, marginTop: 50, color: "#999" }}>GenHacks 2026 · River data: USGS NWIS · Emulator: avr8js · Voice: Microsoft Edge TTS (AndrewNeural)</div>
+      <div style={{ fontSize: 30, marginTop: 56, color: C.muted }}>GenHacks 2026 · River data: USGS NWIS · Emulator: avr8js · Voice: Microsoft Edge TTS</div>
     </AbsoluteFill>
   );
 };
 
-export const Demo: React.FC<DemoProps> = ({ scenes }) => {
+export const Demo: React.FC<DemoProps> = ({ scenes, data }) => {
   let at = 0;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ background: C.bg }}>
       {scenes.map((s) => {
         const from = at;
         at += s.frames;
+        const Scene = COMP[s.n];
         return (
           <Sequence key={s.n} from={from} durationInFrames={s.frames}>
-            <Scene s={s} />
+            <Scene words={s.words} rec={s.rec} data={data} />
+            <Audio src={staticFile(`voice-${s.n}.mp3`)} />
           </Sequence>
         );
       })}
-      <Sequence from={at}>
+      <Sequence from={at} durationInFrames={Math.round(OUTRO * FPS)}>
         <Outro />
       </Sequence>
     </AbsoluteFill>
