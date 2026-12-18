@@ -53,9 +53,18 @@ static void account(Metrics& m, const Sim& s, const Tank& k, double in, float ri
   if (!empty && k.ec() < limit) m.usableH += s.stepH;  // water in the tank you can use
 }
 
-// The operator does the weekly check as soon as the device asks. `gain` < 1 models a fouled probe.
-static void operatorCheck(Controller& c, const Config& cfg, float gain = 1.0f) {
-  if (c.stepsSinceCal() >= cfg.calDueSteps) c.calibrate(usToAdc(cfg.calStandardUs * gain));
+// The operator does the weekly check as soon as the device asks. `calAdc` is what the probe
+// reads in the 1413 uS/cm standard (-1: a healthy probe reads it correctly).
+static void operatorCheck(Controller& c, const Config& cfg, int calAdc = -1) {
+  if (c.stepsSinceCal() >= cfg.calDueSteps)
+    c.calibrate(calAdc < 0 ? usToAdc(cfg.calStandardUs) : (uint16_t)calAdc);
+}
+
+// Clean data only: after a (false) latched alarm the operator looks at the probe within
+// 12 hours, finds nothing wrong and presses RESET. `lockedSteps` counts time locked.
+static void operatorReset(Controller& c, int& lockedSteps) {
+  if (!c.status().faultLatched) { lockedSteps = 0; return; }
+  if (++lockedSteps >= 48) { c.resetFault(); lockedSteps = 0; }
 }
 
 // Ordinary automatic pump: refills the tank when it drops below 90%, ignores salt.
@@ -73,7 +82,8 @@ struct VetoOnly {
 
 enum FaultKind { kFStuck, kFBucket, kFAir, kFOpen, kFDrift, kFaultKinds };
 static const char* kFaultNames[] = {"stuck", "bucket", "air", "open", "drift"};
-static const int kWindowSteps[] = {192, 192, 192, 192, 1344};  // 48 h; drift: 14 days
+// 48 h for faults the watchdog sees at once; 14 days for the ones only the weekly check can catch.
+static const int kWindowSteps[] = {1344, 192, 192, 192, 1344};
 
 // Fouling: the probe loses half its reading over 14 days.
 static float driftGain(int dt) { return 1.0f - 0.5f * std::min(1.0f, dt / 1344.0f); }
@@ -92,14 +102,13 @@ static uint16_t faultyAdc(int kind, float trueEc, uint16_t lastAdc, int dt, std:
 }
 
 int main(int argc, char** argv) {
-  if (argc < 3) { fprintf(stderr, "usage: replay LIMIT [--stuck-past N] [--dropout-ratio R] file.tsv...\n"); return 1; }
+  if (argc < 3) { fprintf(stderr, "usage: replay LIMIT [--dropout-from X] [--dropout-ratio R] file.tsv...\n"); return 1; }
   const float limit = atof(argv[1]);
   Sim sim;
   Config cfg;
   int firstFile = 2;
   while (firstFile + 1 < argc && strncmp(argv[firstFile], "--", 2) == 0) {
-    if (!strcmp(argv[firstFile], "--stuck-past")) cfg.stuckMinPastSpan = atoi(argv[firstFile + 1]);
-    else if (!strcmp(argv[firstFile], "--dropout-ratio")) cfg.dropoutRatio = atof(argv[firstFile + 1]);
+    if (!strcmp(argv[firstFile], "--dropout-ratio")) cfg.dropoutRatio = atof(argv[firstFile + 1]);
     else if (!strcmp(argv[firstFile], "--dropout-from")) cfg.dropoutFromLimits = atof(argv[firstFile + 1]);
     else { fprintf(stderr, "unknown option %s\n", argv[firstFile]); return 1; }
     firstFile += 2;
@@ -109,8 +118,8 @@ int main(int argc, char** argv) {
   cfg.demandLitersPerHour = sim.demandLph;
   const uint16_t startAdc = usToAdc(limit * cfg.startFraction);
 
-  printf("{\"limitUs\":%g,\"tankL\":%g,\"demandLph\":%g,\"pumpLph\":%g,\"stuckMinPastSpan\":%u,\"dropoutRatio\":%g,\"dropoutFromLimits\":%g,\"stations\":[\n", limit,
-         sim.tankL, sim.demandLph, sim.pumpLph, cfg.stuckMinPastSpan, cfg.dropoutRatio, cfg.dropoutFromLimits);
+  printf("{\"limitUs\":%g,\"tankL\":%g,\"demandLph\":%g,\"pumpLph\":%g,\"dropoutRatio\":%g,\"dropoutFromLimits\":%g,\"stations\":[\n", limit,
+         sim.tankL, sim.demandLph, sim.pumpLph, cfg.dropoutRatio, cfg.dropoutFromLimits);
   bool firstStation = true;
   for (int a = firstFile; a < argc; a++) {
     Series s = loadSeries(argv[a]);
@@ -128,6 +137,8 @@ int main(int argc, char** argv) {
     long fcOk = 0, fcTot = 0, majOk = 0;
     std::vector<long> trips;
     Fault prevFault = kOk;
+    int lockedS = 0;
+    long tripKinds[16] = {0};
     // ration: episodes and empty-tank onsets for SaltLock
     long rationEpisodes = 0, rationThenEmpty = 0, emptyOnsets = 0, emptyWarned = 0;
     double leadSumH = 0;
@@ -151,8 +162,9 @@ int main(int argc, char** argv) {
       float ec = s.ec[t];
       float frac = (float)(kS.liters / sim.tankL);
       operatorCheck(ctl, cfg);
+      operatorReset(ctl, lockedS);
       const Status& st = std::isnan(ec) ? ctl.skip(frac) : ctl.step(usToAdc(ec), frac);
-      if (st.fault != kOk && prevFault == kOk) trips.push_back((long)t);
+      if (st.fault != kOk && prevFault == kOk) { trips.push_back((long)t); tripKinds[st.fault]++; }
       prevFault = st.fault;
       double in = tankStep(kS, sim, st.pump, ec);
       account(mS, sim, kS, in, ec, limit);
@@ -209,7 +221,9 @@ int main(int argc, char** argv) {
         long firstFault = -1;
         for (int dt = 0; dt < kWindowSteps[kind] && t0 + dt < s.size(); dt++) {
           float ec = s.ec[t0 + dt];
-          operatorCheck(c, cfg, kind == kFDrift ? driftGain(dt) : 1.0f);
+          int calAdc = kind == kFStuck ? lastAdc : kind == kFOpen ? 0
+                       : kind == kFDrift ? usToAdc(cfg.calStandardUs * driftGain(dt)) : -1;
+          operatorCheck(c, cfg, calAdc);
           operatorCheck(clean, cfg);
           if (std::isnan(ec)) {  // no ground truth: keep time moving, count nothing
             c.skip((float)(kw.liters / sim.tankL));
@@ -246,10 +260,12 @@ int main(int argc, char** argv) {
       Tank k;
       k.liters = sizes[z] / 2;
       Metrics m;
+      int lockedZ = 0;
       for (size_t t = 0; t < s.size(); t++) {
         float ec = s.ec[t];
         float frac = (float)(k.liters / sz.tankL);
         operatorCheck(c, cz);
+        operatorReset(c, lockedZ);
         const Status& st = std::isnan(ec) ? c.skip(frac) : c.step(usToAdc(ec), frac);
         double in = tankStep(k, sz, st.pump, ec);
         account(m, sz, k, in, ec, limit);
@@ -276,7 +292,10 @@ int main(int argc, char** argv) {
            rationEpisodes, rationThenEmpty, emptyOnsets, emptyWarned, emptyWarned ? leadSumH / emptyWarned : 0);
     printf("\"falseTrips\":[");
     for (size_t i = 0; i < trips.size(); i++) printf("%s%ld", i ? "," : "", trips[i]);
-    printf("],\"t0\":%lld,\"emptyHBySize\":{\"250\":%.2f,\"500\":%.2f,\"1000\":%.2f,\"2000\":%.2f},", s.t0,
+    printf("],\"falseTripKinds\":{");
+    for (int k = 1, n = 0; k <= kCalOverdue; k++)
+      if (tripKinds[k]) printf("%s\"%s\":%ld", n++ ? "," : "", faultName((Fault)k), tripKinds[k]);
+    printf("},\"t0\":%lld,\"emptyHBySize\":{\"250\":%.2f,\"500\":%.2f,\"1000\":%.2f,\"2000\":%.2f},", s.t0,
            emptyBySize[0], emptyBySize[1], emptyBySize[2], emptyBySize[3]);
     printf("\"faults\":{");
     for (int k = 0; k < kFaultKinds; k++)

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaltLock: a pump controller that never fills your tank with salt water</title>
+<meta name="description" content="Real Arduino firmware running in your browser on real tidal-river data: pumps only fresh water, forecasts the next fresh window, and locks the pump when the probe lies.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap hero">
+  <p class="kicker">Robotics &amp; IoT · GenHacks 2026</p>
+  <h1>SaltLock</h1>
+  <p class="lede">A pump controller for families who draw water from a tidal river that turns salty in the dry season. It pumps only while the river is fresh, tells you when fresh water comes back, and locks the pump when its own probe starts lying.</p>
+  <p class="proof">Below is the <strong>real firmware</strong> (C++, built for an Arduino Uno) running on an emulated ATmega328P in your browser, fed with <strong>real 15-minute readings</strong> from a US Geological Survey river gauge.</p>
+  <div id="headline" class="stats"></div>
+</header>
+
+<main class="wrap">
+<section id="device">
+  <div class="toolbar">
+    <label>River <select id="station"></select></label>
+    <div class="speed" role="group" aria-label="Speed">
+      <button data-speed="0">Pause</button>
+      <button data-speed="1" class="on">Play</button>
+      <button data-speed="3">Fast</button>
+    </div>
+    <span id="clock" class="clock"></span>
+  </div>
+
+  <p id="say" class="say" aria-live="polite">Booting the Uno…</p>
+
+  <div class="grid">
+    <figure class="board">
+      <svg viewBox="0 0 520 300" role="img" aria-label="River, probe, Arduino, pump and tank">
+        <rect x="0" y="210" width="150" height="90" id="river" fill="#9cc9e8"/>
+        <text x="10" y="290" class="small">river</text>
+        <line x1="70" y1="120" x2="70" y2="250" stroke="#333" stroke-width="3"/>
+        <rect x="58" y="245" width="24" height="22" rx="4" fill="#555" id="probe"/>
+        <text x="90" y="262" class="small">EC probe</text>
+        <rect x="40" y="60" width="150" height="70" rx="6" fill="#1f6f8b"/>
+        <text x="52" y="82" fill="#fff" class="small">Arduino Uno</text>
+        <text x="52" y="100" fill="#cfe" class="tiny" id="ecText">— µS/cm</text>
+        <circle cx="60" cy="118" r="7" id="ledFresh" class="led"/>
+        <circle cx="85" cy="118" r="7" id="ledRation" class="led"/>
+        <circle cx="110" cy="118" r="7" id="ledFault" class="led"/>
+        <text x="130" y="122" fill="#fff" class="tiny">fresh · ration · fault</text>
+        <rect x="230" y="70" width="70" height="50" rx="6" fill="#eee" stroke="#333"/>
+        <text x="243" y="100" class="small" id="relayText">relay off</text>
+        <line x1="190" y1="95" x2="230" y2="95" stroke="#333" stroke-width="2"/>
+        <path d="M150 250 H330 V200" fill="none" stroke="#666" stroke-width="6" id="pipe"/>
+        <circle cx="330" cy="190" r="16" fill="#ddd" stroke="#333" id="pumpBody"/>
+        <text x="312" y="225" class="tiny">pump</text>
+        <line x1="300" y1="95" x2="330" y2="174" stroke="#333" stroke-width="2"/>
+        <path d="M346 190 H400 V60" fill="none" stroke="#666" stroke-width="6"/>
+        <rect x="390" y="60" width="110" height="200" fill="#fff" stroke="#333" stroke-width="2"/>
+        <rect x="392" y="160" width="106" height="98" id="water" fill="#7fb8de"/>
+        <text x="400" y="285" class="small" id="tankText">tank</text>
+      </svg>
+      <figcaption id="tankCaption"></figcaption>
+    </figure>
+
+    <div class="side">
+      <h3>Break the probe</h3>
+      <div id="faults" class="buttons"></div>
+      <h3>Operator</h3>
+      <div class="buttons">
+        <button id="btnReset">Press RESET (probe checked)</button>
+        <button id="btnCal">Weekly check: dip probe in 1413 µS/cm standard</button>
+      </div>
+      <div class="compare">
+        <h3>Same river, same tank, two pumps</h3>
+        <table>
+          <tr><th></th><th>SaltLock</th><th>Float-switch pump</th></tr>
+          <tr><td>Salty water pumped</td><td id="cSaltS">0 L</td><td id="cSaltF">0 L</td></tr>
+          <tr><td>Hours with usable water</td><td id="cUseS">0</td><td id="cUseF">0</td></tr>
+          <tr><td>Hours with an empty tank</td><td id="cEmptyS">0</td><td id="cEmptyF">0</td></tr>
+        </table>
+        <p class="note">"Usable" = water in the tank and its mix under 700 µS/cm.</p>
+      </div>
+    </div>
+  </div>
+
+  <figure class="chart">
+    <canvas id="chart" width="1100" height="320" aria-label="River conductance, what the probe reported, the limit, pump runs and the forecast"></canvas>
+    <figcaption>
+      <span class="key river">river (USGS)</span>
+      <span class="key seen">what the probe told the Uno</span>
+      <span class="key fc">device forecast: the river one tidal day (24 h 50 min) ago</span>
+      <span class="key lim">700 µS/cm limit</span>
+      <span class="key pump">pump running</span>
+    </figcaption>
+  </figure>
+
+  <details class="serial"><summary>Serial monitor (raw firmware output)</summary><pre id="serial"></pre></details>
+</section>
+
+<section id="results">
+  <h2>One year, <span id="nStations">…</span> real rivers</h2>
+  <p id="resultsIntro" class="lede small"></p>
+  <div id="resultsBody"></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><strong>Veto.</strong> A 4–20 mA conductivity transmitter sits at the intake. The pump may start only under 90% of the limit and must stop at the limit or when the tank is full.</li>
+    <li><strong>Forecast.</strong> Tides repeat every 24 h 50 min. The Uno keeps the last 25 hours of readings (230 bytes) and reads tomorrow from yesterday: when fresh water returns, and whether the tank lasts until then. If not, the amber light says <em>ration</em>.</li>
+    <li><strong>Watchdog.</strong> Cut cable or short (NAMUR NE 43 limits), probe in air, a frozen reading while yesterday's river moved, and salty water that turns "fresh" in one step all lock the pump. Slow fouling looks exactly like a river getting fresher, so no software can see it: the device asks for a weekly check in a 1413 µS/cm standard and locks the pump if it is skipped.</li>
+  </ol>
+  <p>The same <code>saltlock.cpp</code> is compiled three ways: for the Uno (the file running above), natively for 41 unit checks, and into a replay harness that ran it over every 15-minute reading of 2024 for the results above.</p>
+  <h3>Honest limits</h3>
+  <ul id="limits">
+    <li>Data are from US tidal rivers. The Mekong Delta, where this problem hurts most, publishes salinity as bulletins, not open 15-minute feeds. The tidal physics is the same; the thresholds are configurable.</li>
+    <li>The hardware is emulated. The firmware, pin map and signal levels are real, but nothing here has been wired to a pump.</li>
+    <li>Tank, pump and household use are assumptions: 1000 L tank, 1000 L/h pump, 10 L/h average use.</li>
+    <li>The 700 µS/cm default is the FAO "no restriction" limit for irrigation water (Ayers &amp; Westcot, FAO-29). It is not a drinking-water standard.</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap"><p>Code: <a href="https://github.com/namduong-dev1809/saltlock">github.com/namduong-dev1809/saltlock</a> · Data: USGS NWIS instantaneous values (public domain) · Emulator: avr8js (MIT)</p></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

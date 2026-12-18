@@ -10,17 +10,6 @@ const float kDryUs = 20.0f;
 const uint8_t kHorizon = 96;  // forecast 24 h ahead
 const uint8_t kClearAfter = 4;  // good readings needed before a loop/dry fault clears itself
 
-uint16_t span(const RiverMemory& m, uint8_t from, uint8_t n, bool* complete) {
-  uint16_t lo = 0xFFFF, hi = 0;
-  *complete = true;
-  for (uint8_t i = 0; i < n; i++) {
-    uint16_t v = m.ago(from + i);
-    if (v == RiverMemory::kMissing) { *complete = false; return 0; }
-    if (v < lo) lo = v;
-    if (v > hi) hi = v;
-  }
-  return hi - lo;
-}
 }  // namespace
 
 uint16_t usToAdc(float us) {
@@ -35,7 +24,6 @@ const char* faultName(Fault f) {
     case kOk: return "OK";
     case kLoopOpen: return "LOOP OPEN";
     case kLoopHigh: return "LOOP HIGH";
-    case kStuck: return "PROBE STUCK";
     case kDropout: return "PROBE DROPOUT";
     case kDry: return "PROBE DRY";
     case kCalFail: return "CAL FAILED";
@@ -122,22 +110,6 @@ Fault Controller::detect(uint16_t adc) {
         us * cfg_.dropoutRatio < prevUs)
       return kDropout;
   }
-  // Stuck: last 4 h frozen (this reading included) while the same 4 h one tidal day ago moved.
-  if (mem_.count() >= RiverMemory::kSize - 1) {
-    bool okNow, okPast;
-    uint16_t lo = adc, hi = adc;
-    okNow = true;
-    for (uint8_t i = 0; i < RiverMemory::kWindow - 1; i++) {
-      uint16_t v = mem_.ago(i);
-      if (v == RiverMemory::kMissing) { okNow = false; break; }
-      if (v < lo) lo = v;
-      if (v > hi) hi = v;
-    }
-    // The past window is one tidal day before the current one: ago(kLag-1 .. kLag+kWindow-2).
-    uint16_t past = span(mem_, RiverMemory::kLag - 1, RiverMemory::kWindow, &okPast);
-    if (okNow && okPast && hi - lo <= cfg_.stuckMaxSpan && past >= cfg_.stuckMinPastSpan)
-      return kStuck;
-  }
   return kOk;
 }
 
@@ -147,7 +119,7 @@ const Status& Controller::step(uint16_t adc, float tank) {
   bool loopLike = (f == kLoopOpen || f == kLoopHigh || f == kDry);
 
   if (st_.faultLatched) {
-    // Stuck/dropout need a person: keep the pump locked, keep recording.
+    // Dropout and calibration faults need a person: keep the pump locked, keep recording.
   } else if (f != kOk) {
     st_.fault = f;
     st_.faultLatched = !loopLike;
@@ -157,7 +129,7 @@ const Status& Controller::step(uint16_t adc, float tank) {
   }
 
   bool usable = !loopLike;
-  // A reading that tripped stuck/dropout is not stored as river data.
+  // A reading that tripped dropout is not stored as river data.
   mem_.push(usable && f == kOk ? adc : RiverMemory::kMissing);
   st_.ecUs = usable ? milliampsToUs(adcToMilliamps(adc)) : -1;
 

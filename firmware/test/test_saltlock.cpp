@@ -10,10 +10,6 @@ using namespace saltlock;
 static int checks = 0;
 #define CHECK(c) do { assert(c); checks++; } while (0)
 
-static uint16_t tide(int t, float lo, float hi) {  // simple semidiurnal river, period 49.7 steps
-  float x = 0.5f + 0.5f * sinf(t * 6.2831853f / 49.68f);
-  return usToAdc(lo + (hi - lo) * x);
-}
 
 static void testSignal() {
   CHECK(usToAdc(0) == 180);  // 4 mA * 220 ohm = 0.88 V
@@ -68,21 +64,7 @@ static void testDropoutLatches() {
   CHECK(c.step(usToAdc(250), 0.2f).pump);
 }
 
-static void testStuckDetected() {
-  Controller c;
-  c.begin(Config());
-  int t = 0;
-  for (; t < 300; t++) c.step(tide(t, 300, 3000), 0.5f);
-  CHECK(c.status().fault == kOk);  // a moving river never trips it
-  uint16_t frozen = tide(t - 1, 300, 3000);  // the probe freezes at its last value
-  Fault f = kOk;
-  int n = 0;
-  for (; n < 20 && f == kOk; n++) f = c.step(frozen, 0.5f).fault;
-  CHECK(f == kStuck);
-  CHECK(n == RiverMemory::kWindow - 1);  // 4 h frozen, counting the last real reading
-}
-
-static void testFlatRiverNoStuck() {
+static void testFlatRiverNoFault() {
   Controller c;
   c.begin(Config());
   for (int t = 0; t < 400; t++) c.step(usToAdc(150), 0.5f);  // steady fresh river
@@ -127,15 +109,25 @@ static void testCalibration() {
   CHECK(c.stepsSinceCal() == 1);
 }
 
+static void testFrozenProbeFailsWeeklyCheck() {
+  Controller c;
+  c.begin(Config());
+  uint16_t frozen = usToAdc(300);  // dead transmitter stuck at a "fresh" value
+  c.step(frozen, 0.5f);
+  CHECK(!c.calibrate(frozen));     // dipped in 1413 uS/cm, still says 300
+  CHECK(c.status().fault == kCalFail && c.status().faultLatched);
+  CHECK(!c.step(frozen, 0.5f).pump);
+}
+
 int main() {
+  testFrozenProbeFailsWeeklyCheck();
   testCalibration();
   testSignal();
   testMemoryForecast();
   testPumpsOnlyWhenFresh();
   testLoopFaults();
   testDropoutLatches();
-  testStuckDetected();
-  testFlatRiverNoStuck();
+  testFlatRiverNoFault();
   testForecastAndRation();
   printf("all %d checks passed\n", checks);
 }

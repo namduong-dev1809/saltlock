@@ -1,0 +1,316 @@
+{
+ "limitUs": 700,
+ "tankL": 1000,
+ "pumpLph": 1000,
+ "demandLph": 10,
+ "seed": 2612,
+ "nTrain": 19,
+ "nHeldout": 20,
+ "watchdog": {
+  "stuckMinPastSpan": 30,
+  "dropoutRatio": 4,
+  "dropoutFromLimits": 2
+ },
+ "heldout": {
+  "saltyL": {
+   "saltlock": 0,
+   "floatSwitch": 875141
+  },
+  "usableH": {
+   "saltlock": 30852.5,
+   "floatSwitch": 57559.5
+  },
+  "overLimitH": {
+   "saltlock": 0.0,
+   "floatSwitch": 100253.25
+  },
+  "emptyH": {
+   "saltlock": 126960.25,
+   "floatSwitch": 0.0
+  },
+  "knownH": 157812.75,
+  "stationMonths": 216.016138304862,
+  "forecast": {
+   "n": 3935619,
+   "acc": 0.9427059180271261,
+   "majorityAcc": 0.8902675973461862
+  },
+  "falseTrips": 17,
+  "faults": {
+   "open": {
+    "n": 400,
+    "detected": 397,
+    "meanLatencyH": 0.011083123425692697,
+    "saltyLWith": 0,
+    "saltyLWithout": 0,
+    "saltyLNoFault": 0
+   },
+   "air": {
+    "n": 400,
+    "detected": 397,
+    "meanLatencyH": 0.011083123425692697,
+    "saltyLWith": 0,
+    "saltyLWithout": 297595,
+    "saltyLNoFault": 0
+   },
+   "bucket": {
+    "n": 400,
+    "detected": 313,
+    "meanLatencyH": 0.4798722044728434,
+    "saltyLWith": 36518,
+    "saltyLWithout": 297595,
+    "saltyLNoFault": 0
+   },
+   "stuck": {
+    "n": 400,
+    "detected": 319,
+    "meanLatencyH": 0.8707210031347962,
+    "saltyLWith": 27673,
+    "saltyLWithout": 40924,
+    "saltyLNoFault": 0
+   },
+   "drift": {
+    "n": 400,
+    "detected": 400,
+    "meanLatencyH": 48.1245,
+    "saltyLWith": 11684,
+    "saltyLWithout": 235216,
+    "saltyLNoFault": 0
+   }
+  },
+  "faultsCaught": {
+   "n": 1600,
+   "detected": 1426
+  },
+  "ration": {
+   "episodes": 59,
+   "followedByEmpty": 24,
+   "emptyOnsets": 35,
+   "warnedOnsets": 24,
+   "meanLeadH": 21.00916666666667
+  }
+ },
+ "trainFalseTrips": 15,
+ "perStation": [
+  {
+   "site": "01194750",
+   "name": "CONNECTICUT RIVER AT ESSEX, CT",
+   "freshFrac": 0.65,
+   "forecastAcc": 0.892,
+   "saltyS": 0,
+   "saltyF": 29520,
+   "usableS": 268.5,
+   "usableF": 4201.25,
+   "falseTrips": 1
+  },
+  {
+   "site": "01480065",
+   "name": "CHRISTINA RIVER AT NEWPORT, DE",
+   "freshFrac": 0.6678,
+   "forecastAcc": 0.9772,
+   "saltyS": 0,
+   "saltyF": 23438,
+   "usableS": 5190.0,
+   "usableF": 4625.75,
+   "falseTrips": 0
+  },
+  {
+   "site": "01483050",
+   "name": "Alloway Creek at Hancocks Bridge NJ",
+   "freshFrac": 0.143,
+   "forecastAcc": 0.9632,
+   "saltyS": 0,
+   "saltyF": 56785,
+   "usableS": 1829.25,
+   "usableF": 789.25,
+   "falseTrips": 1
+  },
+  {
+   "site": "01483740",
+   "name": "ST JONES RIVER AT LEBANON, DE",
+   "freshFrac": 0.1152,
+   "forecastAcc": 0.7835,
+   "saltyS": 0,
+   "saltyF": 67740,
+   "usableS": 662.75,
+   "usableF": 276.75,
+   "falseTrips": 1
+  },
+  {
+   "site": "01484080",
+   "name": "MURDERKILL RIVER AT FREDERICA, DE",
+   "freshFrac": 0.221,
+   "forecastAcc": 0.7986,
+   "saltyS": 0,
+   "saltyF": 67675,
+   "usableS": 266.5,
+   "usableF": 410.0,
+   "falseTrips": 1
+  },
+  {
+   "site": "02110777",
+   "name": "AIW AT HIGHWAY 9 AT NIXONS CROSSROADS, SC",
+   "freshFrac": 0.4378,
+   "forecastAcc": 0.534,
+   "saltyS": 0,
+   "saltyF": 48910,
+   "usableS": 89.75,
+   "usableF": 1196.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "02171905",
+   "name": "SOUTH SANTEE R AT STATE PIER NR MCCLELLANVILLE, SC",
+   "freshFrac": 0.5188,
+   "forecastAcc": 0.9753,
+   "saltyS": 0,
+   "saltyF": 42675,
+   "usableS": 2401.25,
+   "usableF": 3175.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "021720508",
+   "name": "COOPER RIVER ABOVE GOOSE CREEK, SC",
+   "freshFrac": 0.8301,
+   "forecastAcc": 0.8973,
+   "saltyS": 0,
+   "saltyF": 15478,
+   "usableS": 3560.75,
+   "usableF": 7193.75,
+   "falseTrips": 1
+  },
+  {
+   "site": "02172053",
+   "name": "COOPER R AT MOBAY NR N CHARLESTON, SC",
+   "freshFrac": 0.3188,
+   "forecastAcc": 0.8575,
+   "saltyS": 0,
+   "saltyF": 59608,
+   "usableS": 291.75,
+   "usableF": 17.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "02198950",
+   "name": "MIDDLE RIVER AT GA 25 AT PORT WENTWORTH, GA",
+   "freshFrac": 0.4638,
+   "forecastAcc": 0.881,
+   "saltyS": 0,
+   "saltyF": 48062,
+   "usableS": 118.25,
+   "usableF": 1276.0,
+   "falseTrips": 1
+  },
+  {
+   "site": "021989792",
+   "name": "LITTLE BACK RIVER AT GA 25 AT PORT WENTWORTH, GA",
+   "freshFrac": 0.8862,
+   "forecastAcc": 0.9565,
+   "saltyS": 0,
+   "saltyF": 10148,
+   "usableS": 1141.0,
+   "usableF": 6913.0,
+   "falseTrips": 1
+  },
+  {
+   "site": "022462002",
+   "name": "DURBIN CREEK NEAR FRUIT COVE, FL",
+   "freshFrac": 0.8878,
+   "forecastAcc": 0.9722,
+   "saltyS": 0,
+   "saltyF": 9738,
+   "usableS": 4173.0,
+   "usableF": 7549.25,
+   "falseTrips": 1
+  },
+  {
+   "site": "02246459",
+   "name": "CEDAR RIVER AT SAN JUAN AVENUE AT JACKSONVILLE, FL",
+   "freshFrac": 0.5316,
+   "forecastAcc": 0.9506,
+   "saltyS": 0,
+   "saltyF": 41030,
+   "usableS": 2610.75,
+   "usableF": 1951.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "02246751",
+   "name": "BROWARD RIVER BL BISCAYNE BLVD NR JACKSONVILLE, FL",
+   "freshFrac": 0.4633,
+   "forecastAcc": 0.8829,
+   "saltyS": 0,
+   "saltyF": 47112,
+   "usableS": 319.5,
+   "usableF": 3341.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "02304510",
+   "name": "HILLSBOROUGH RIVER AT ROWLETT PK DR NEAR TAMPA FL",
+   "freshFrac": 0.713,
+   "forecastAcc": 0.9928,
+   "saltyS": 0,
+   "saltyF": 25112,
+   "usableS": 977.25,
+   "usableF": 5748.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "02310743",
+   "name": "HUNTER SPR RUN AT BEACH LANE AT CRYSTAL RIVER FL",
+   "freshFrac": 0.7667,
+   "forecastAcc": 0.8579,
+   "saltyS": 0,
+   "saltyF": 18368,
+   "usableS": 5505.0,
+   "usableF": 4854.25,
+   "falseTrips": 1
+  },
+  {
+   "site": "02313700",
+   "name": "WACCASASSA RIVER NR GULF HAMMOCK, FLA.",
+   "freshFrac": 0.4966,
+   "forecastAcc": 0.8235,
+   "saltyS": 0,
+   "saltyF": 39890,
+   "usableS": 250.5,
+   "usableF": 2019.25,
+   "falseTrips": 1
+  },
+  {
+   "site": "07374527",
+   "name": "Northeast Bay Gardene near Point-A-LA-Hache, LA",
+   "freshFrac": 0.1685,
+   "forecastAcc": 0.9609,
+   "saltyS": 0,
+   "saltyF": 73220,
+   "usableS": 1097.25,
+   "usableF": 587.0,
+   "falseTrips": 0
+  },
+  {
+   "site": "08041910",
+   "name": "Sabine Lk site SAB2 nr Sabine Pass, TX",
+   "freshFrac": 0.1068,
+   "forecastAcc": 1.0,
+   "saltyS": 0,
+   "saltyF": 78510,
+   "usableS": 49.75,
+   "usableF": 184.5,
+   "falseTrips": 1
+  },
+  {
+   "site": "380631122032201",
+   "name": "GRIZZLY BAY A SUISUN SLOUGH NR AVON CA",
+   "freshFrac": 0.1842,
+   "forecastAcc": 1.0,
+   "saltyS": 0,
+   "saltyF": 72122,
+   "usableS": 49.75,
+   "usableF": 1248.75,
+   "falseTrips": 1
+  }
+ ]
+}

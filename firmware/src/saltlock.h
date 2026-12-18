@@ -21,10 +21,9 @@ enum Fault : uint8_t {
   kOk = 0,
   kLoopOpen,   // <= 3.6 mA: cable cut, probe unplugged, transmitter dead
   kLoopHigh,   // >= 21 mA: short circuit or transmitter alarm
-  kStuck,      // reading frozen while the river moved one tidal day ago
   kDropout,    // salty water turned "fresh" in one step: probe pulled out, in a bucket
   kDry,        // below any real river water (< 20 uS/cm): probe in air
-  kCalFail,    // probe read the 1413 uS/cm standard more than 10% off: clean or replace it
+  kCalFail,    // probe misread the 1413 uS/cm standard by more than 10% (fouled, frozen, dead)
   kCalOverdue, // no calibration check for too long: slow fouling cannot be seen any other way
 };
 const char* faultName(Fault f);
@@ -36,10 +35,8 @@ struct Config {
   float tankStartBelow = 0.95f;   // restart when it drops below this
   float demandLitersPerHour = 10; // average household draw, for the rationing warning
   float tankLiters = 1000;
-  uint16_t stuckMaxSpan = 1;      // ADC counts: "frozen" if the last 4 h moved this little...
-  uint16_t stuckMinPastSpan = 30; // ...while the same 4 h one tidal day ago moved this much
   float dropoutFromLimits = 2;    // dropout: previous reading above 2x the limit...
-  float dropoutRatio = 4;         // ...and the new one under the limit and 4x lower
+  float dropoutRatio = 6;         // ...and the new one under the limit and 6x lower (tuned on train stations)
   float calStandardUs = 1413;     // KCl 0.01 mol/L reference solution at 25 C
   float calTolerance = 0.10f;
   uint16_t calDueSteps = 7 * 96;  // ask for a check every week...
@@ -50,8 +47,7 @@ struct Config {
 class RiverMemory {
  public:
   static const uint8_t kLag = 99;
-  static const uint8_t kWindow = 16;  // 4 h, used by the stuck-probe check
-  static const uint8_t kSize = kLag + kWindow;
+  static const uint8_t kSize = kLag + 1;
   static const uint16_t kMissing = 0xFFFF;
   void clear();
   void push(uint16_t adc);  // kMissing for no usable reading

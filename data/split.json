@@ -1,0 +1,946 @@
+{
+ "limitUs": 700.0,
+ "seed": 2612,
+ "downloaded": 181,
+ "withData": 149,
+ "train": [
+  "01194796",
+  "01480065",
+  "01480120",
+  "02171905",
+  "02172053",
+  "021720825",
+  "02198950",
+  "021989792",
+  "021989793",
+  "022462002",
+  "02246751",
+  "02246804",
+  "02304510",
+  "02313700",
+  "02324170",
+  "02326550",
+  "07374527",
+  "08067252",
+  "08067302",
+  "08067303"
+ ],
+ "heldout": [
+  "01194750",
+  "01477050",
+  "01482100",
+  "01483050",
+  "01483740",
+  "01484080",
+  "02110777",
+  "021720508",
+  "02198920",
+  "02198955",
+  "02244040",
+  "02246459",
+  "02246518",
+  "02301718",
+  "02310743",
+  "073745258",
+  "08041820",
+  "08041910",
+  "380356122023701",
+  "380631122032201"
+ ],
+ "stations": {
+  "01412130": {
+   "site": "01412130",
+   "name": "Maurice R at Mauricetown NJ",
+   "slots": 35121,
+   "freshFrac": 0.0517
+  },
+  "01412150": {
+   "site": "01412150",
+   "name": "Maurice River at Bivalve NJ",
+   "slots": 34909,
+   "freshFrac": 0.0
+  },
+  "01413038": {
+   "site": "01413038",
+   "name": "Cohansey River at Greenwich NJ",
+   "slots": 35127,
+   "freshFrac": 0.0
+  },
+  "01467024": {
+   "site": "01467024",
+   "name": "Rancocas Creek at Bridgeboro NJ",
+   "slots": 35116,
+   "freshFrac": 1.0
+  },
+  "01467194": {
+   "site": "01467194",
+   "name": "Cooper River at East State Street at Camden, NJ",
+   "slots": 35131,
+   "freshFrac": 0.9871
+  },
+  "01483050": {
+   "site": "01483050",
+   "name": "Alloway Creek at Hancocks Bridge NJ",
+   "slots": 26271,
+   "freshFrac": 0.143
+  },
+  "01480065": {
+   "site": "01480065",
+   "name": "CHRISTINA RIVER AT NEWPORT, DE",
+   "slots": 27714,
+   "freshFrac": 0.6679
+  },
+  "01480120": {
+   "site": "01480120",
+   "name": "CHRISTINA RIVER AT WILMINGTON, DE",
+   "slots": 35104,
+   "freshFrac": 0.5549
+  },
+  "01482100": {
+   "site": "01482100",
+   "name": "DELAWARE RIVER AT DEL MEM BRIDGE AT WILMINGTON DE",
+   "slots": 33278,
+   "freshFrac": 0.4172
+  },
+  "01482800": {
+   "site": "01482800",
+   "name": "Delaware River at Reedy Island Jetty, DE",
+   "slots": 30560,
+   "freshFrac": 0.073
+  },
+  "01483177": {
+   "site": "01483177",
+   "name": "APPOQUINIMINK RIVER NEAR ODESSA, DE",
+   "slots": 34354,
+   "freshFrac": 0.0167
+  },
+  "01483740": {
+   "site": "01483740",
+   "name": "ST JONES RIVER AT LEBANON, DE",
+   "slots": 30639,
+   "freshFrac": 0.1152
+  },
+  "01483750": {
+   "site": "01483750",
+   "name": "ST JONES RIVER NEAR MAGNOLIA, DE",
+   "slots": 28258,
+   "freshFrac": 0.0172
+  },
+  "01484080": {
+   "site": "01484080",
+   "name": "MURDERKILL RIVER AT FREDERICA, DE",
+   "slots": 34486,
+   "freshFrac": 0.221
+  },
+  "01484680": {
+   "site": "01484680",
+   "name": "MASSEY DITCH AT MASSEY LANDING, DE",
+   "slots": 34768,
+   "freshFrac": 0.0
+  },
+  "02110550": {
+   "site": "02110550",
+   "name": "WACCAMAW RIVER ABOVE CONWAY, SC",
+   "slots": 34212,
+   "freshFrac": 1.0
+  },
+  "02110725": {
+   "site": "02110725",
+   "name": "AIW AT HIGHWAY 544 AT SOCASTEE, SC",
+   "slots": 34333,
+   "freshFrac": 1.0
+  },
+  "02110770": {
+   "site": "02110770",
+   "name": "AIW AT GRAND STRAND AIRPORT N. MYRTLE BEACH, SC",
+   "slots": 35115,
+   "freshFrac": 0.9257
+  },
+  "02110777": {
+   "site": "02110777",
+   "name": "AIW AT HIGHWAY 9 AT NIXONS CROSSROADS, SC",
+   "slots": 34758,
+   "freshFrac": 0.4378
+  },
+  "021108125": {
+   "site": "021108125",
+   "name": "WACCAMAW RIVER NEAR PAWLEYS ISLAND, SC",
+   "slots": 35097,
+   "freshFrac": 0.9996
+  },
+  "02110815": {
+   "site": "02110815",
+   "name": "WACCAMAW R NR HAGLEY LAND. NR PAWLEYS ISLAND, SC",
+   "slots": 35051,
+   "freshFrac": 0.9196
+  },
+  "02171905": {
+   "site": "02171905",
+   "name": "SOUTH SANTEE R AT STATE PIER NR MCCLELLANVILLE, SC",
+   "slots": 34979,
+   "freshFrac": 0.5189
+  },
+  "02172020": {
+   "site": "02172020",
+   "name": "W BRANCH COOPER R AT PIMLICO NR MONCKS CORNER, SC",
+   "slots": 35126,
+   "freshFrac": 1.0
+  },
+  "02172040": {
+   "site": "02172040",
+   "name": "BACK RIVER AT DUPONT INTAKE NR KITTREDGE, SC",
+   "slots": 34936,
+   "freshFrac": 1.0
+  },
+  "02172050": {
+   "site": "02172050",
+   "name": "COOPER R NR GOOSE CREEK, SC",
+   "slots": 33848,
+   "freshFrac": 0.9787
+  },
+  "021720508": {
+   "site": "021720508",
+   "name": "COOPER RIVER ABOVE GOOSE CREEK, SC",
+   "slots": 34771,
+   "freshFrac": 0.8301
+  },
+  "02172053": {
+   "site": "02172053",
+   "name": "COOPER R AT MOBAY NR N CHARLESTON, SC",
+   "slots": 34209,
+   "freshFrac": 0.3188
+  },
+  "021720677": {
+   "site": "021720677",
+   "name": "COOPER R AT FILBIN CREEK AT NORTH CHARLESTON, SC",
+   "slots": 35117,
+   "freshFrac": 0.0
+  },
+  "0217206935": {
+   "site": "0217206935",
+   "name": "COOPER R AT PORTS AUTHORITY PIER K CHARLESTON, SC",
+   "slots": 34611,
+   "freshFrac": 0.0
+  },
+  "0217206962": {
+   "site": "0217206962",
+   "name": "WANDO RIVER AT CAINHOY BELOW WANDO, SC",
+   "slots": 29974,
+   "freshFrac": 0.0
+  },
+  "021720698": {
+   "site": "021720698",
+   "name": "WANDO RIVER ABOVE MT PLEASANT, SC",
+   "slots": 31244,
+   "freshFrac": 0.0
+  },
+  "021720709": {
+   "site": "021720709",
+   "name": "COOPER RIVER AT U.S. HWY 17 AT CHARLESTON, SC",
+   "slots": 32499,
+   "freshFrac": 0.0
+  },
+  "021720825": {
+   "site": "021720825",
+   "name": "ASHLEY RIVER BELOW SUMMERVILLE, SC",
+   "slots": 35099,
+   "freshFrac": 0.5543
+  },
+  "021720869": {
+   "site": "021720869",
+   "name": "ASHLEY RIVER NEAR NORTH CHARLESTON, SC",
+   "slots": 33339,
+   "freshFrac": 0.0392
+  },
+  "021721675": {
+   "site": "021721675",
+   "name": "STONO RIVER AT MAIN RD BELOW RANTOWLES, SC",
+   "slots": 14466,
+   "freshFrac": 0.0044
+  },
+  "021989784": {
+   "site": "021989784",
+   "name": "L BACK RIVER ABOVE LUCKNOW CANAL, NR LIMEHOUSE, SC",
+   "slots": 35099,
+   "freshFrac": 0.9755
+  },
+  "021989791": {
+   "site": "021989791",
+   "name": "LITTLE BACK RIVER AT FW DOCK, NEAR LIMEHOUSE, SC",
+   "slots": 34678,
+   "freshFrac": 0.9614
+  },
+  "0219897993": {
+   "site": "0219897993",
+   "name": "SAVANNAH RIVER AT ELBA ISLAND, NEAR SAVANNAH, GA",
+   "slots": 34972,
+   "freshFrac": 0.0
+  },
+  "02198810": {
+   "site": "02198810",
+   "name": "ABERCORN CREEK NEAR SAVANNAH,GA",
+   "slots": 35063,
+   "freshFrac": 1.0
+  },
+  "02198820": {
+   "site": "02198820",
+   "name": "ABERCORN CREEK AT MOUTH NEAR SAVANNAH, GA",
+   "slots": 35092,
+   "freshFrac": 1.0
+  },
+  "02198840": {
+   "site": "02198840",
+   "name": "SAVANNAH RIVER I-95 NEAR PORT WENTWORTH, GA",
+   "slots": 34329,
+   "freshFrac": 0.9986
+  },
+  "02198920": {
+   "site": "02198920",
+   "name": "SAVANNAH RIVER AT GA 25, AT PORT WENTWORTH, GA",
+   "slots": 33945,
+   "freshFrac": 0.4709
+  },
+  "02198950": {
+   "site": "02198950",
+   "name": "MIDDLE RIVER AT GA 25 AT PORT WENTWORTH, GA",
+   "slots": 35036,
+   "freshFrac": 0.4638
+  },
+  "02198955": {
+   "site": "02198955",
+   "name": "MIDDLE RIVER AT FISH HOLE AT PORT WENTWORTH, GA",
+   "slots": 34961,
+   "freshFrac": 0.1969
+  },
+  "021989715": {
+   "site": "021989715",
+   "name": "SAVANNAH RIVER AT GARDEN CITY, GA",
+   "slots": 34406,
+   "freshFrac": 0.0081
+  },
+  "021989773": {
+   "site": "021989773",
+   "name": "SAVANNAH RIVER AT USACE DOCK, AT SAVANNAH, GA",
+   "slots": 33248,
+   "freshFrac": 0.0
+  },
+  "021989792": {
+   "site": "021989792",
+   "name": "LITTLE BACK RIVER AT GA 25 AT PORT WENTWORTH, GA",
+   "slots": 34812,
+   "freshFrac": 0.8862
+  },
+  "021989793": {
+   "site": "021989793",
+   "name": "LITTLE BACK RIVER AT HOG ISLAND, NEAR SAVANNAH, GA",
+   "slots": 25884,
+   "freshFrac": 0.4482
+  },
+  "0219897945": {
+   "site": "0219897945",
+   "name": "BACK RIVER 0.4 MI DOWNSTREAM US17, NR SAVANNAH, GA",
+   "slots": 35087,
+   "freshFrac": 0.0086
+  },
+  "02198980": {
+   "site": "02198980",
+   "name": "SAVANNAH RIVER AT FORT PULASKI, GA",
+   "slots": 34585,
+   "freshFrac": 0.0
+  },
+  "022035975": {
+   "site": "022035975",
+   "name": "HUDSON CREEK AT MERIDIAN LANDING, NEAR MERIDIAN,GA",
+   "slots": 34800,
+   "freshFrac": 0.0
+  },
+  "02244040": {
+   "site": "02244040",
+   "name": "ST. JOHNS R AT BUFFALO BLUFF NEAR SATSUMA, FL",
+   "slots": 35111,
+   "freshFrac": 0.357
+  },
+  "022462002": {
+   "site": "022462002",
+   "name": "DURBIN CREEK NEAR FRUIT COVE, FL",
+   "slots": 34733,
+   "freshFrac": 0.8877
+  },
+  "02246459": {
+   "site": "02246459",
+   "name": "CEDAR RIVER AT SAN JUAN AVENUE AT JACKSONVILLE, FL",
+   "slots": 16688,
+   "freshFrac": 0.5316
+  },
+  "02246500": {
+   "site": "02246500",
+   "name": "ST. JOHNS RIVER AT JACKSONVILLE, FL",
+   "slots": 21489,
+   "freshFrac": 0.052
+  },
+  "02246518": {
+   "site": "02246518",
+   "name": "POTTSBURG CRK AT US90 NR S. JACKSONVILLE, FL",
+   "slots": 17459,
+   "freshFrac": 0.4243
+  },
+  "02246751": {
+   "site": "02246751",
+   "name": "BROWARD RIVER BL BISCAYNE BLVD NR JACKSONVILLE, FL",
+   "slots": 34858,
+   "freshFrac": 0.4634
+  },
+  "02246804": {
+   "site": "02246804",
+   "name": "DUNN CREEK AT DUNN CREEK RD NR EASTPORT, FL",
+   "slots": 35127,
+   "freshFrac": 0.2414
+  },
+  "02277110": {
+   "site": "02277110",
+   "name": "ST LUCIE ESTUARY AT A1A (STEELE PT)STUART FL",
+   "slots": 35034,
+   "freshFrac": 0.0
+  },
+  "02277744": {
+   "site": "02277744",
+   "name": "LOXAHATCHEE RV 500 FT DS OF US-1 AT JUPITER, FL",
+   "slots": 34949,
+   "freshFrac": 0.0
+  },
+  "02299730": {
+   "site": "02299730",
+   "name": "DONA BAY AT HIGHWAY 41 AT NOKOMIS FL",
+   "slots": 29028,
+   "freshFrac": 0.0327
+  },
+  "02299735": {
+   "site": "02299735",
+   "name": "VENICE INLET AT CROW'S NEST MARINA AT VENICE FL",
+   "slots": 31940,
+   "freshFrac": 0.0
+  },
+  "02301718": {
+   "site": "02301718",
+   "name": "ALAFIA RIVER AT US 301 AT RIVERVIEW, FL",
+   "slots": 34386,
+   "freshFrac": 0.2385
+  },
+  "02304510": {
+   "site": "02304510",
+   "name": "HILLSBOROUGH RIVER AT ROWLETT PK DR NEAR TAMPA FL",
+   "slots": 34875,
+   "freshFrac": 0.713
+  },
+  "02310308": {
+   "site": "02310308",
+   "name": "PITHLACHASCOTEE R AT MAIN ST AT NEW PORT RICHEY FL",
+   "slots": 34356,
+   "freshFrac": 0.0704
+  },
+  "02310650": {
+   "site": "02310650",
+   "name": "CHASSAHOWITZKA RIVER NEAR HOMOSASSA FL",
+   "slots": 35104,
+   "freshFrac": 0.0
+  },
+  "02310663": {
+   "site": "02310663",
+   "name": "CHASSAHOWITZKA RIVER NEAR CHASSAHOWITZKA FL",
+   "slots": 34103,
+   "freshFrac": 0.0
+  },
+  "02310689": {
+   "site": "02310689",
+   "name": "HALLS RIVER AT HOMOSASSA SPRINGS FL",
+   "slots": 30476,
+   "freshFrac": 0.0
+  },
+  "02310700": {
+   "site": "02310700",
+   "name": "HOMOSASSA R AT HOMOSASSA FL",
+   "slots": 33704,
+   "freshFrac": 0.0
+  },
+  "02310712": {
+   "site": "02310712",
+   "name": "HOMOSASSA RIVER AT SHELL ISLAND NEAR HOMOSASSA FL",
+   "slots": 33864,
+   "freshFrac": 0.0
+  },
+  "02310743": {
+   "site": "02310743",
+   "name": "HUNTER SPR RUN AT BEACH LANE AT CRYSTAL RIVER FL",
+   "slots": 28686,
+   "freshFrac": 0.7668
+  },
+  "02310750": {
+   "site": "02310750",
+   "name": "CRYSTAL RIVER NEAR CRYSTAL RIVER FL",
+   "slots": 33743,
+   "freshFrac": 0.0
+  },
+  "02313700": {
+   "site": "02313700",
+   "name": "WACCASASSA RIVER NR GULF HAMMOCK, FLA.",
+   "slots": 32151,
+   "freshFrac": 0.4967
+  },
+  "02323592": {
+   "site": "02323592",
+   "name": "SUWANNEE RIVER AB GOPHER RIVER NR SUWANNEE FL",
+   "slots": 34700,
+   "freshFrac": 0.9938
+  },
+  "02324170": {
+   "site": "02324170",
+   "name": "STEINHATCHEE RIVER AT STEINHATCHEE, FL.",
+   "slots": 25904,
+   "freshFrac": 0.2388
+  },
+  "02325543": {
+   "site": "02325543",
+   "name": "FENHOLLOWAY RIVER NEAR HAMPTON SPRINGS, FL",
+   "slots": 31383,
+   "freshFrac": 0.9412
+  },
+  "02326050": {
+   "site": "02326050",
+   "name": "ECONFINA RV AT ECONFINA RV STATE PARK NR PERRY, FL",
+   "slots": 35100,
+   "freshFrac": 0.996
+  },
+  "02326550": {
+   "site": "02326550",
+   "name": "AUCILLA RIVER NR MOUTH NEAR NUTALL RISE, FL",
+   "slots": 34478,
+   "freshFrac": 0.7258
+  },
+  "02327031": {
+   "site": "02327031",
+   "name": "SPRING CREEK NEAR SPRING CREEK, FL",
+   "slots": 28834,
+   "freshFrac": 0.0001
+  },
+  "250802081035500": {
+   "site": "250802081035500",
+   "name": "EAST SIDE CREEK NEAR LAKE INGRAHAM, FL",
+   "slots": 30005,
+   "freshFrac": 0.0
+  },
+  "251433080265000": {
+   "site": "251433080265000",
+   "name": "WEST HIGHWAY CREEK NEAR HOMESTEAD, FL",
+   "slots": 35077,
+   "freshFrac": 0.0
+  },
+  "255327081275900": {
+   "site": "255327081275900",
+   "name": "EAST RIVER NEAR EVERGLADES CITY, FL",
+   "slots": 34586,
+   "freshFrac": 0.0
+  },
+  "255432081303900": {
+   "site": "255432081303900",
+   "name": "FAKA-UNION RIVER NEAR THE MOUTH",
+   "slots": 34469,
+   "freshFrac": 0.0086
+  },
+  "255534081324000": {
+   "site": "255534081324000",
+   "name": "PUMPKIN RIVER NEAR GOODLAND, FL",
+   "slots": 33547,
+   "freshFrac": 0.0
+  },
+  "073745257": {
+   "site": "073745257",
+   "name": "Crooked B. NW of L. Cuatro Caballo near Delacroix",
+   "slots": 17438,
+   "freshFrac": 0.0
+  },
+  "073745258": {
+   "site": "073745258",
+   "name": "Cow Bayou at American Bay nr Pointe-A-La-Hache, LA",
+   "slots": 17546,
+   "freshFrac": 0.6436
+  },
+  "07374526": {
+   "site": "07374526",
+   "name": "Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",
+   "slots": 11565,
+   "freshFrac": 0.0021
+  },
+  "07374527": {
+   "site": "07374527",
+   "name": "Northeast Bay Gardene near Point-A-LA-Hache, LA",
+   "slots": 17324,
+   "freshFrac": 0.1685
+  },
+  "073745275": {
+   "site": "073745275",
+   "name": "Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",
+   "slots": 16323,
+   "freshFrac": 0.0217
+  },
+  "07380249": {
+   "site": "07380249",
+   "name": "Caminada Pass NW of Grand Isle, LA",
+   "slots": 14765,
+   "freshFrac": 0.0
+  },
+  "073802512": {
+   "site": "073802512",
+   "name": "Hackberry Bay NW of Grand Isle, LA",
+   "slots": 15519,
+   "freshFrac": 0.0
+  },
+  "07380260": {
+   "site": "07380260",
+   "name": "Empire Waterway south of Empire, LA",
+   "slots": 14349,
+   "freshFrac": 0.0
+  },
+  "07380330": {
+   "site": "07380330",
+   "name": "Bayou Perot at Point Legard near Cutoff, LA",
+   "slots": 17531,
+   "freshFrac": 0.0
+  },
+  "073813498": {
+   "site": "073813498",
+   "name": "Caillou Bay SW of Cocodrie, LA",
+   "slots": 15232,
+   "freshFrac": 0.0
+  },
+  "07387050": {
+   "site": "07387050",
+   "name": "Vermilion Bay(B. Fearman) nr Intracoastal City, LA",
+   "slots": 17556,
+   "freshFrac": 0.0
+  },
+  "08017118": {
+   "site": "08017118",
+   "name": "Calcasieu River at Cameron, LA",
+   "slots": 13466,
+   "freshFrac": 0.0
+  },
+  "08041910": {
+   "site": "08041910",
+   "name": "Sabine Lk site SAB2 nr Sabine Pass, TX",
+   "slots": 34780,
+   "freshFrac": 0.1068
+  },
+  "08041820": {
+   "site": "08041820",
+   "name": "Sabine Lk site SAB1 nr Groves, TX",
+   "slots": 34182,
+   "freshFrac": 0.2377
+  },
+  "08067100": {
+   "site": "08067100",
+   "name": "Trinity Rv nr Moss Bluff, TX",
+   "slots": 25535,
+   "freshFrac": 1.0
+  },
+  "08067118": {
+   "site": "08067118",
+   "name": "Lk Charlotte nr Anahuac, TX",
+   "slots": 35103,
+   "freshFrac": 1.0
+  },
+  "08067215": {
+   "site": "08067215",
+   "name": "Old Rv Cutoff nr Moss Bluff, TX",
+   "slots": 26327,
+   "freshFrac": 0.9982
+  },
+  "08067250": {
+   "site": "08067250",
+   "name": "Trinity Rv at IH 10 nr Wallisville, TX",
+   "slots": 32226,
+   "freshFrac": 1.0
+  },
+  "08067252": {
+   "site": "08067252",
+   "name": "Trinity Rv at Wallisville, TX",
+   "slots": 32857,
+   "freshFrac": 0.6926
+  },
+  "08067302": {
+   "site": "08067302",
+   "name": "Trinity Bay site TRIN nr Anahuac, TX",
+   "slots": 30178,
+   "freshFrac": 0.2403
+  },
+  "08067303": {
+   "site": "08067303",
+   "name": "Trinity Bay site FISH nr Baytown, TX",
+   "slots": 34093,
+   "freshFrac": 0.1062
+  },
+  "08067320": {
+   "site": "08067320",
+   "name": "Galveston Bay site BOLI nr Galveston, TX",
+   "slots": 28495,
+   "freshFrac": 0.0
+  },
+  "08077910": {
+   "site": "08077910",
+   "name": "West Bay site WBAY nr Galveston, TX",
+   "slots": 4663,
+   "freshFrac": 0.0
+  },
+  "08079200": {
+   "site": "08079200",
+   "name": "Old Brazos Estuary site SURF nr Freeport, TX",
+   "slots": 33384,
+   "freshFrac": 0.0
+  },
+  "08117300": {
+   "site": "08117300",
+   "name": "Brazos Rv at GIWW Flood Gates nr Freeport, TX",
+   "slots": 32637,
+   "freshFrac": 0.0009
+  },
+  "08117301": {
+   "site": "08117301",
+   "name": "Brazos Rv at COE Flood Gates nr Freeport, TX",
+   "slots": 12823,
+   "freshFrac": 0.0024
+  },
+  "08117975": {
+   "site": "08117975",
+   "name": "E Matagorda Bay site EMB nr Matagorda, TX",
+   "slots": 33680,
+   "freshFrac": 0.0
+  },
+  "08162675": {
+   "site": "08162675",
+   "name": "Tres Palacios Bay site TPAL nr Palacios, TX",
+   "slots": 34153,
+   "freshFrac": 0.0
+  },
+  "0821150305": {
+   "site": "0821150305",
+   "name": "Rincon Bayou Channel nr Odem, TX",
+   "slots": 34650,
+   "freshFrac": 0.0
+  },
+  "08211506": {
+   "site": "08211506",
+   "name": "Corpus Christi Bay Site CCC nr Corpus Christi, TX",
+   "slots": 29253,
+   "freshFrac": 0.0
+  },
+  "11162765": {
+   "site": "11162765",
+   "name": "SF BAY A SAN MATEO BRIDGE NR FOSTER CITY CA",
+   "slots": 29134,
+   "freshFrac": 0.0
+  },
+  "11455780": {
+   "site": "11455780",
+   "name": "SUISUN BAY A BENICIA BRIDGE NR BENICIA CA",
+   "slots": 35015,
+   "freshFrac": 0.0896
+  },
+  "11455820": {
+   "site": "11455820",
+   "name": "CARQUINEZ STRAIT A CARQUINEZ BR NR CROCKETT CA",
+   "slots": 34979,
+   "freshFrac": 0.0065
+  },
+  "373015122071000": {
+   "site": "373015122071000",
+   "name": "SOUTH SAN FRANCISCO BAY AT DUMBARTON BRIDGE CA",
+   "slots": 31248,
+   "freshFrac": 0.0
+  },
+  "374811122235001": {
+   "site": "374811122235001",
+   "name": "SAN FRANCISCO BAY A PIER 17 A SAN FRANCISCO CA",
+   "slots": 32365,
+   "freshFrac": 0.0
+  },
+  "374938122251801": {
+   "site": "374938122251801",
+   "name": "SAN FRANCISCO BAY A NE SHORE ALCATRAZ ISLAND CA",
+   "slots": 33829,
+   "freshFrac": 0.0
+  },
+  "375607122264701": {
+   "site": "375607122264701",
+   "name": "SAN FRANCISCO BAY A RICHMOND-SAN RAFAEL BRIDGE CA",
+   "slots": 35066,
+   "freshFrac": 0.0
+  },
+  "380356122023701": {
+   "site": "380356122023701",
+   "name": "SUISUN BAY A CHANNEL MARKER 16 NR PORT CHICAGO CA",
+   "slots": 29972,
+   "freshFrac": 0.2164
+  },
+  "380631122032201": {
+   "site": "380631122032201",
+   "name": "GRIZZLY BAY A SUISUN SLOUGH NR AVON CA",
+   "slots": 34403,
+   "freshFrac": 0.1842
+  },
+  "381142122015801": {
+   "site": "381142122015801",
+   "name": "FIRST MALLARD BRANCH NR FAIRFIELD CA",
+   "slots": 35014,
+   "freshFrac": 0.0001
+  },
+  "14211720": {
+   "site": "14211720",
+   "name": "WILLAMETTE RIVER AT PORTLAND, OR",
+   "slots": 17493,
+   "freshFrac": 1.0
+  },
+  "01302250": {
+   "site": "01302250",
+   "name": "EAST CREEK AT SANDS POINT NY",
+   "slots": 34454,
+   "freshFrac": 0.0
+  },
+  "01302845": {
+   "site": "01302845",
+   "name": "FROST CREEK AT SHEEP LN BRIDGE AT LATTINGTOWN NY",
+   "slots": 35121,
+   "freshFrac": 0.0
+  },
+  "01303152": {
+   "site": "01303152",
+   "name": "WEST HARBOR AT OYSTER BAY NWR AT BAYVILLE NY",
+   "slots": 27928,
+   "freshFrac": 0.0
+  },
+  "01304057": {
+   "site": "01304057",
+   "name": "FLAX POND AT OLD FIELD NY",
+   "slots": 34538,
+   "freshFrac": 0.0
+  },
+  "01304200": {
+   "site": "01304200",
+   "name": "ORIENT HARBOR AT ORIENT NY",
+   "slots": 34463,
+   "freshFrac": 0.0
+  },
+  "01304562": {
+   "site": "01304562",
+   "name": "PECONIC RIVER AT COUNTY HWY 105 AT RIVERHEAD NY",
+   "slots": 32594,
+   "freshFrac": 0.0
+  },
+  "01304650": {
+   "site": "01304650",
+   "name": "SHELTER ISLAND SOUND AT SHELTER ISLAND NY",
+   "slots": 32905,
+   "freshFrac": 0.0
+  },
+  "01310740": {
+   "site": "01310740",
+   "name": "REYNOLDS CHANNEL AT POINT LOOKOUT NY",
+   "slots": 30863,
+   "freshFrac": 0.0
+  },
+  "01311143": {
+   "site": "01311143",
+   "name": "HOG ISLAND CHANNEL AT ISLAND PARK NY",
+   "slots": 35079,
+   "freshFrac": 0.0
+  },
+  "01359165": {
+   "site": "01359165",
+   "name": "HUDSON RIVER AT PORT OF ALBANY NY",
+   "slots": 21882,
+   "freshFrac": 1.0
+  },
+  "01372043": {
+   "site": "01372043",
+   "name": "HUDSON RIVER NEAR POUGHKEEPSIE NY",
+   "slots": 33968,
+   "freshFrac": 1.0
+  },
+  "01376269": {
+   "site": "01376269",
+   "name": "HUDSON RIVER AT PIERMONT NY",
+   "slots": 5133,
+   "freshFrac": 0.0
+  },
+  "01127768": {
+   "site": "01127768",
+   "name": "THAMES R AT GROTON, CT.",
+   "slots": 30999,
+   "freshFrac": 0.0
+  },
+  "01193050": {
+   "site": "01193050",
+   "name": "CONNECTICUT RIVER AT MIDDLE HADDAM, CT",
+   "slots": 34351,
+   "freshFrac": 1.0
+  },
+  "01194750": {
+   "site": "01194750",
+   "name": "CONNECTICUT RIVER AT ESSEX, CT",
+   "slots": 35010,
+   "freshFrac": 0.6501
+  },
+  "01194796": {
+   "site": "01194796",
+   "name": "CONNECTICUT RIVER AT OLD LYME, CT",
+   "slots": 35072,
+   "freshFrac": 0.3395
+  },
+  "01208837": {
+   "site": "01208837",
+   "name": "HOUSATONIC RIVER NR NELLS ISLAND NR STRATFORD, CT",
+   "slots": 35051,
+   "freshFrac": 0.0959
+  },
+  "410502073236000": {
+   "site": "410502073236000",
+   "name": "NORWALK HARBOR AT THE COVE MARINA NR E NORWALK, CT",
+   "slots": 32545,
+   "freshFrac": 0.0
+  },
+  "410606073245700": {
+   "site": "410606073245700",
+   "name": "NORWALK R AT MARITIME AQUARIUM NR S NORWALK, CT",
+   "slots": 34716,
+   "freshFrac": 0.0016
+  },
+  "410724073221001": {
+   "site": "410724073221001",
+   "name": "SAUGATUCK RIVER US RTE 136 NEAR SAUGATUCK, CT",
+   "slots": 19899,
+   "freshFrac": 0.0168
+  },
+  "411940071590300": {
+   "site": "411940071590300",
+   "name": "MYSTIC RIVER AT RAM ISLAND YACHT CLUB AT NOANK, CT",
+   "slots": 31765,
+   "freshFrac": 0.0
+  },
+  "011008745": {
+   "site": "011008745",
+   "name": "MERRIMACK R ESTUARY US OF SHAD CRK, SALISBURY, MA",
+   "slots": 16120,
+   "freshFrac": 0.0097
+  },
+  "423223070531001": {
+   "site": "423223070531001",
+   "name": "DANVERS RIVER AT BEVERLY PIER AT BEVERLY MA",
+   "slots": 11823,
+   "freshFrac": 0.0
+  },
+  "01477050": {
+   "site": "01477050",
+   "name": "DELAWARE RIVER AT CHESTER PA",
+   "slots": 34401,
+   "freshFrac": 0.7815
+  }
+ }
+}
