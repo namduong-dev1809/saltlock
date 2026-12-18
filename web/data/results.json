@@ -93,7 +93,7 @@
  "perStation": [
   {
    "site": "01194750",
-   "name": "CONNECTICUT RIVER AT ESSEX, CT",
+   "name": "Connecticut River At Essex, CT",
    "freshFrac": 0.65,
    "forecastAcc": 0.9237,
    "saltyS": 0,
@@ -104,7 +104,7 @@
   },
   {
    "site": "01477050",
-   "name": "DELAWARE RIVER AT CHESTER PA",
+   "name": "Delaware River At Chester PA",
    "freshFrac": 0.7814,
    "forecastAcc": 0.9939,
    "saltyS": 0,
@@ -115,7 +115,7 @@
   },
   {
    "site": "01482100",
-   "name": "DELAWARE RIVER AT DEL MEM BRIDGE AT WILMINGTON DE",
+   "name": "Delaware River At Del Mem Bridge At Wilmington DE",
    "freshFrac": 0.4171,
    "forecastAcc": 0.9734,
    "saltyS": 0,
@@ -137,7 +137,7 @@
   },
   {
    "site": "01483740",
-   "name": "ST JONES RIVER AT LEBANON, DE",
+   "name": "St Jones River At Lebanon, DE",
    "freshFrac": 0.1152,
    "forecastAcc": 0.9608,
    "saltyS": 0,
@@ -148,7 +148,7 @@
   },
   {
    "site": "01484080",
-   "name": "MURDERKILL RIVER AT FREDERICA, DE",
+   "name": "Murderkill River At Frederica, DE",
    "freshFrac": 0.221,
    "forecastAcc": 0.924,
    "saltyS": 0,
@@ -159,7 +159,7 @@
   },
   {
    "site": "02110777",
-   "name": "AIW AT HIGHWAY 9 AT NIXONS CROSSROADS, SC",
+   "name": "AIW At Highway 9 At Nixons Crossroads, SC",
    "freshFrac": 0.4378,
    "forecastAcc": 0.9049,
    "saltyS": 0,
@@ -170,7 +170,7 @@
   },
   {
    "site": "021720508",
-   "name": "COOPER RIVER ABOVE GOOSE CREEK, SC",
+   "name": "Cooper River Above Goose Creek, SC",
    "freshFrac": 0.8301,
    "forecastAcc": 0.8875,
    "saltyS": 0,
@@ -181,7 +181,7 @@
   },
   {
    "site": "02198920",
-   "name": "SAVANNAH RIVER AT GA 25, AT PORT WENTWORTH, GA",
+   "name": "Savannah River At GA 25, At Port Wentworth, GA",
    "freshFrac": 0.4709,
    "forecastAcc": 0.9255,
    "saltyS": 0,
@@ -192,7 +192,7 @@
   },
   {
    "site": "02198955",
-   "name": "MIDDLE RIVER AT FISH HOLE AT PORT WENTWORTH, GA",
+   "name": "Middle River At Fish Hole At Port Wentworth, GA",
    "freshFrac": 0.1969,
    "forecastAcc": 0.9305,
    "saltyS": 0,
@@ -203,7 +203,7 @@
   },
   {
    "site": "02244040",
-   "name": "ST. JOHNS R AT BUFFALO BLUFF NEAR SATSUMA, FL",
+   "name": "St. Johns R At Buffalo Bluff Near Satsuma, FL",
    "freshFrac": 0.3571,
    "forecastAcc": 0.9482,
    "saltyS": 0,
@@ -214,7 +214,7 @@
   },
   {
    "site": "02246459",
-   "name": "CEDAR RIVER AT SAN JUAN AVENUE AT JACKSONVILLE, FL",
+   "name": "Cedar River At San Juan Avenue At Jacksonville, FL",
    "freshFrac": 0.5316,
    "forecastAcc": 0.9506,
    "saltyS": 0,
@@ -225,7 +225,7 @@
   },
   {
    "site": "02246518",
-   "name": "POTTSBURG CRK AT US90 NR S. JACKSONVILLE, FL",
+   "name": "Pottsburg Crk At Us90 Nr S. Jacksonville, FL",
    "freshFrac": 0.4243,
    "forecastAcc": 0.9386,
    "saltyS": 0,
@@ -236,7 +236,7 @@
   },
   {
    "site": "02301718",
-   "name": "ALAFIA RIVER AT US 301 AT RIVERVIEW, FL",
+   "name": "Alafia River At US 301 At Riverview, FL",
    "freshFrac": 0.2385,
    "forecastAcc": 0.9728,
    "saltyS": 0,
@@ -247,7 +247,7 @@
   },
   {
    "site": "02310743",
-   "name": "HUNTER SPR RUN AT BEACH LANE AT CRYSTAL RIVER FL",
+   "name": "Hunter Spr Run At Beach Lane At Crystal River FL",
    "freshFrac": 0.7667,
    "forecastAcc": 0.8682,
    "saltyS": 0,
@@ -258,7 +258,7 @@
   },
   {
    "site": "073745258",
-   "name": "Cow Bayou at American Bay nr Pointe-A-La-Hache, LA",
+   "name": "Cow Bayou at American Bay nr Pointe-A-LA-Hache, LA",
    "freshFrac": 0.6435,
    "forecastAcc": 0.9459,
    "saltyS": 0,
@@ -291,7 +291,7 @@
   },
   {
    "site": "380356122023701",
-   "name": "SUISUN BAY A CHANNEL MARKER 16 NR PORT CHICAGO CA",
+   "name": "Suisun Bay A Channel Marker 16 Nr Port Chicago CA",
    "freshFrac": 0.2164,
    "forecastAcc": 0.9669,
    "saltyS": 0,
@@ -302,7 +302,7 @@
   },
   {
    "site": "380631122032201",
-   "name": "GRIZZLY BAY A SUISUN SLOUGH NR AVON CA",
+   "name": "Grizzly Bay A Suisun Slough Nr Avon CA",
    "freshFrac": 0.1842,
    "forecastAcc": 0.9688,
    "saltyS": 0,

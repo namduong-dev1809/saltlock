@@ -7,6 +7,13 @@ from pathlib import Path
 
 SUDDEN = ("open", "air", "bucket")
 
+def pretty(name):
+    """'COOPER RIVER ABOVE GOOSE CREEK, SC' -> 'Cooper River Above Goose Creek, SC'."""
+    import re
+    t = name.title() if name.isupper() else name
+    return re.sub(r"\b(Sc|Ga|Fl|Ct|Ca|Tx|Pa|Nj|De|La|Md|Va|Nc|Ny|Ma|Me|Or|Wa|Usace|Aiw|Us)\b",
+                  lambda m: m.group(0).upper(), t)
+
 def main(split_path, heldout_path, train_path, out):
     split = json.loads(Path(split_path).read_text())
     rep = json.loads(Path(heldout_path).read_text())
@@ -50,7 +57,7 @@ def main(split_path, heldout_path, train_path, out):
         },
         "trainFalseTrips": sum(len(s["falseTrips"]) for s in train["stations"]),
         "perStation": [{
-            "site": s["site"], "name": split["stations"][s["site"]]["name"], "freshFrac": s["freshFrac"],
+            "site": s["site"], "name": pretty(split["stations"][s["site"]]["name"]), "freshFrac": s["freshFrac"],
             "forecastAcc": s["forecast"]["acc"], "saltyS": s["saltlock"]["saltyL"], "saltyF": s["floatSwitch"]["saltyL"],
             "usableS": s["saltlock"]["usableH"], "usableF": s["floatSwitch"]["usableH"],
             "falseTrips": len(s["falseTrips"]),

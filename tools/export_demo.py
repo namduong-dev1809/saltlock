@@ -32,6 +32,13 @@ def best_window(vals, n):
             best = (crossings, start)
     return best
 
+def pretty(name):
+    """'COOPER RIVER ABOVE GOOSE CREEK, SC' -> 'Cooper River Above Goose Creek, SC'."""
+    import re
+    t = name.title() if name.isupper() else name
+    return re.sub(r"\b(Sc|Ga|Fl|Ct|Ca|Tx|Pa|Nj|De|La|Md|Va|Nc|Ny|Ma|Me|Or|Wa|Usace|Aiw|Us)\b",
+                  lambda m: m.group(0).upper(), t)
+
 def main(split_path, raw, out, count="4"):
     split = json.loads(Path(split_path).read_text())
     n = (DAYS + LEAD) * 96
@@ -45,7 +52,7 @@ def main(split_path, raw, out, count="4"):
     stations = []
     for c, site, t0, ec in cands[:int(count)]:
         day = datetime.fromtimestamp(t0, timezone.utc).strftime("%b %-d, %Y")
-        stations.append({"site": site, "name": split["stations"][site]["name"].title(),
+        stations.append({"site": site, "name": pretty(split["stations"][site]["name"]),
                          "label": f"{DAYS + LEAD} days from {day}", "t0": t0, "crossings": c, "ec": ec})
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps({"limitUs": LIMIT, "stations": stations}, separators=(",", ":")))

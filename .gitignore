@@ -3,3 +3,4 @@ firmware/.pio/
 web/node_modules/
 data/raw/
 sim/replay
+submission/video/frames/
