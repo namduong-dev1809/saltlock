@@ -88,6 +88,11 @@ static void testForecastAndRation() {
   CHECK(!s.ration);                     // 0.9 * 20 h = 18 h > 17.5 h to fresh water
   c.step(river(t++), 0.5f);             // tank half full: 10 h left < 17 h
   CHECK(c.status().ration);
+  // One count under the limit's 90% in uS can still be at the start threshold in counts:
+  // "fresh now" (green LED, no ration) must agree with whether the pump may start.
+  uint16_t edge = usToAdc(cfg.limitUs * cfg.startFraction);
+  const Status& e = c.step(edge, 0.1f);
+  CHECK(!e.pump && e.nextFreshSteps != 0 && e.ration);
 }
 
 static void testCalibration() {

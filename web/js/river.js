@@ -51,18 +51,22 @@ export class Tank {
   get frac() { return this.liters / TANK_L; }
   get ec() { return this.liters > 1e-6 ? this.saltUsL / this.liters : 0; }
   get empty() { return this.liters < DEMAND_LPH * STEP_H; }
-  // One 15-minute step. Returns liters pumped (and how many of them were salty).
-  step(pump, riverUs) {
+  // One 15-minute step. The pump runs the whole step after one reading, so the water drawn is
+  // the river from this reading to the next (linear), as in sim/replay.cpp.
+  // Returns liters pumped (and how many of them were salty).
+  step(pump, riverUs, nextUs = riverUs) {
+    const lo = Math.min(riverUs, nextUs), hi = Math.max(riverUs, nextUs);
+    const saltyFrac = hi < LIMIT_US ? 0 : lo >= LIMIT_US ? 1 : (hi - LIMIT_US) / (hi - lo);
     let inL = 0;
     if (pump) {
       inL = Math.min(PUMP_LPH * STEP_H, TANK_L - this.liters);
       this.liters += inL;
-      this.saltUsL += inL * riverUs;
+      this.saltUsL += inL * (riverUs + nextUs) / 2;
     }
     const out = Math.min(DEMAND_LPH * STEP_H, this.liters);
     if (this.liters > 0) this.saltUsL *= (this.liters - out) / this.liters;
     this.liters -= out;
-    return { inL, saltyL: riverUs >= LIMIT_US ? inL : 0 };
+    return { inL, saltyL: inL * saltyFrac };
   }
 }
 

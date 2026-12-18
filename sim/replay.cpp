@@ -2,6 +2,8 @@
 // Usage: replay LIMIT_US file.tsv... > results.json
 // Per station it reports (1) a clean year: salty liters pumped, empty-tank hours,
 // forecast accuracy, false fault trips; (2) probe faults injected into real data.
+#include <algorithm>
+#include <functional>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -20,7 +22,7 @@ struct Sim {
 };
 
 struct Tank {
-  double liters = 500, saltUsL = 0;  // salt = sum(EC * liters), so EC of the tank = salt / liters
+  double liters = 500, saltUsL = 500 * 300.0;  // same start as the browser: half full, 300 uS/cm  // salt = sum(EC * liters), so EC of the tank = salt / liters
   double ec() const { return liters > 1e-6 ? saltUsL / liters : 0; }
 };
 
@@ -42,13 +44,24 @@ struct Metrics {
   double pumped = 0, salty = 0, emptyH = 0, overLimitH = 0, knownH = 0, usableH = 0;
 };
 
-static void account(Metrics& m, const Sim& s, const Tank& k, double in, float riverEc, float limit) {
+// A pump started on one reading runs for the whole 15-minute step, so the water it draws is
+// scored against the river over that step (linear from this reading to the next), not against
+// the reading the decision was made on. Otherwise "salty liters pumped" is 0 by construction.
+struct Draw { float ec, saltyFrac; };
+static Draw drawn(const Series& s, size_t t, float limit) {
+  float a = s.ec[t], b = t + 1 < s.size() && s.valid(t + 1) ? s.ec[t + 1] : a;
+  float lo = std::min(a, b), hi = std::max(a, b);
+  float f = hi < limit ? 0 : lo >= limit ? 1 : (hi - limit) / (hi - lo);
+  return {(a + b) / 2, f};
+}
+
+static void account(Metrics& m, const Sim& s, const Tank& k, double in, float riverEc, float saltyFrac, float limit) {
   if (std::isnan(riverEc)) return;
   m.knownH += s.stepH;
   m.pumped += in;
-  if (riverEc >= limit) m.salty += in;
-  if (k.liters < s.demandLph * s.stepH) m.emptyH += s.stepH;
+  m.salty += in * saltyFrac;
   bool empty = k.liters < s.demandLph * s.stepH;
+  if (empty) m.emptyH += s.stepH;
   if (!empty && k.ec() >= limit) m.overLimitH += s.stepH;
   if (!empty && k.ec() < limit) m.usableH += s.stepH;  // water in the tank you can use
 }
@@ -166,12 +179,13 @@ int main(int argc, char** argv) {
       const Status& st = std::isnan(ec) ? ctl.skip(frac) : ctl.step(usToAdc(ec), frac);
       if (st.fault != kOk && prevFault == kOk) { trips.push_back((long)t); tripKinds[st.fault]++; }
       prevFault = st.fault;
-      double in = tankStep(kS, sim, st.pump, ec);
-      account(mS, sim, kS, in, ec, limit);
+      Draw d = drawn(s, t, limit);
+      double in = tankStep(kS, sim, st.pump, d.ec);
+      account(mS, sim, kS, in, ec, d.saltyFrac, limit);
 
       fOn = !std::isnan(ec) && floatSwitch(fOn, (float)(kF.liters / sim.tankL));
-      in = tankStep(kF, sim, fOn, ec);
-      account(mF, sim, kF, in, ec, limit);
+      in = tankStep(kF, sim, fOn, d.ec);
+      account(mF, sim, kF, in, ec, d.saltyFrac, limit);
 
       // ration warning bookkeeping
       bool empty = kS.liters < sim.demandLph * sim.stepH;
@@ -234,43 +248,18 @@ int main(int argc, char** argv) {
           float seenEc = milliampsToUs(adcToMilliamps(adc));
           const Status& st = c.step(adc, (float)(kw.liters / sim.tankL));
           if (st.fault != kOk && firstFault < 0) firstFault = dt;
-          double in = tankStep(kw, sim, st.pump, ec);
-          if (ec >= limit) f.saltyWith += in;
+          Draw d = drawn(s, t0 + dt, limit);
+          double in = tankStep(kw, sim, st.pump, d.ec);
+          f.saltyWith += in * d.saltyFrac;
           bool vo = veto.step(adcToMilliamps(adc) <= 3.6f ? NAN : seenEc, (float)(kwo.liters / sim.tankL), limit);
-          in = tankStep(kwo, sim, vo, ec);
-          if (ec >= limit) f.saltyWithout += in;
+          in = tankStep(kwo, sim, vo, d.ec);
+          f.saltyWithout += in * d.saltyFrac;
           const Status& sc = clean.step(usToAdc(ec), (float)(kc.liters / sim.tankL));
-          in = tankStep(kc, sim, sc.pump, ec);
-          if (ec >= limit) f.saltyClean += in;
+          in = tankStep(kc, sim, sc.pump, d.ec);
+          f.saltyClean += in * d.saltyFrac;
         }
         if (firstFault >= 0) { f.detected++; f.latencySumH += firstFault * sim.stepH; }
       }
-    }
-
-    // ---- tank size sweep (empty hours for SaltLock vs float) ----
-    const float sizes[] = {250, 500, 1000, 2000};
-    double emptyBySize[4];
-    for (int z = 0; z < 4; z++) {
-      Sim sz = sim;
-      sz.tankL = sizes[z];
-      Config cz = cfg;
-      cz.tankLiters = sizes[z];
-      Controller c;
-      c.begin(cz);
-      Tank k;
-      k.liters = sizes[z] / 2;
-      Metrics m;
-      int lockedZ = 0;
-      for (size_t t = 0; t < s.size(); t++) {
-        float ec = s.ec[t];
-        float frac = (float)(k.liters / sz.tankL);
-        operatorCheck(c, cz);
-        operatorReset(c, lockedZ);
-        const Status& st = std::isnan(ec) ? c.skip(frac) : c.step(usToAdc(ec), frac);
-        double in = tankStep(k, sz, st.pump, ec);
-        account(m, sz, k, in, ec, limit);
-      }
-      emptyBySize[z] = m.emptyH;
     }
 
     size_t valid = 0, fresh = 0;
@@ -295,8 +284,7 @@ int main(int argc, char** argv) {
     printf("],\"falseTripKinds\":{");
     for (int k = 1, n = 0; k <= kCalOverdue; k++)
       if (tripKinds[k]) printf("%s\"%s\":%ld", n++ ? "," : "", faultName((Fault)k), tripKinds[k]);
-    printf("},\"t0\":%lld,\"emptyHBySize\":{\"250\":%.2f,\"500\":%.2f,\"1000\":%.2f,\"2000\":%.2f},", s.t0,
-           emptyBySize[0], emptyBySize[1], emptyBySize[2], emptyBySize[3]);
+    printf("},\"t0\":%lld,", s.t0);
     printf("\"faults\":{");
     for (int k = 0; k < kFaultKinds; k++)
       printf("%s\"%s\":{\"n\":%ld,\"detected\":%ld,\"meanLatencyH\":%.2f,\"saltyLWith\":%.0f,\"saltyLWithout\":%.0f,\"saltyLNoFault\":%.0f}",

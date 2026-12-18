@@ -1,12 +1,14 @@
 // Renders data/results.json (written by tools/summarize.py from the native replay).
 const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const pct = (a, b) => (b ? (100 * a) / b : 0);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function renderResults(r) {
   const h = r.heldout;
+  const years = fmt(h.knownH / 8766, 1);
   document.getElementById('nStations').textContent = r.nTrain + r.nHeldout;
   document.getElementById('headline').innerHTML = [
-    [`${fmt(h.saltyL.saltlock)} L`, `salty water pumped by SaltLock in a year on ${r.nHeldout} held-out rivers (float-switch pump: ${fmt(h.saltyL.floatSwitch)} L)`],
+    [`−${fmt(100 - pct(h.saltyL.saltlock, h.saltyL.floatSwitch), 1)}%`, `salty water pumped into the tank vs a float-switch pump: ${fmt(h.saltyL.saltlock)} L vs ${fmt(h.saltyL.floatSwitch)} L over ${years} station-years of 2024 on ${r.nHeldout} held-out rivers`],
     [`+${fmt(pct(h.usableH.saltlock - h.usableH.floatSwitch, h.usableH.floatSwitch))}%`, 'hours with usable water in the tank vs a float-switch pump'],
     [`${fmt(100 * h.forecast.acc, 1)}%`, `of the next 24 hours called fresh or salty correctly (a 7-day majority guess: ${fmt(100 * h.forecast.majorityAcc, 1)}%)`],
     [`${h.faultsCaught.detected}/${h.faultsCaught.n}`, 'sudden probe faults injected into real data that locked the pump'],
@@ -28,15 +30,15 @@ export function renderResults(r) {
     <tr><td>Hours the tank held salty water</td><td>${fmt(h.overLimitH.saltlock)}</td><td>${fmt(h.overLimitH.floatSwitch)}</td></tr>
     <tr><td>Hours the tank was empty</td><td>${fmt(h.emptyH.saltlock)}</td><td>${fmt(h.emptyH.floatSwitch)}</td></tr>
   </tbody></table>
-  <p class="note">SaltLock cannot make fresh water. In long salty spells (the 2024 autumn drought pushed salt up the Delaware for weeks) it leaves the tank empty instead of filling it with salt, and the amber light warns first: ${h.ration.warnedOnsets} of ${h.ration.emptyOnsets} times the tank ran dry it had said "ration" at least an hour earlier (mean ${fmt(h.ration.meanLeadH, 1)} h).</p>
+  <p class="note">The pump runs 15 minutes on each reading, so SaltLock's salty liters are the water drawn while the tide turned salty between two readings (the river is scored linearly between them). ${years} station-years in total: some gauges have gaps or end before December. SaltLock cannot make fresh water. In long salty spells (the 2024 autumn drought pushed salt up the Delaware for weeks) it leaves the tank empty instead of filling it with salt, and the amber light warns first: ${h.ration.warnedOnsets} of ${h.ration.emptyOnsets} times the tank ran dry it had said "ration" at least an hour earlier (mean ${fmt(h.ration.meanLeadH, 1)} h).</p>
 
   <h3>Probe faults injected into real held-out data (20 random moments per station and fault)</h3>
   <table class="results"><thead><tr><th>Fault</th><th>Pump locked</th><th>Mean time to lock</th><th>Salty water pumped, with watchdog</th><th>…with the limit check alone</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="note">"Locked" counts faults caught within 48 h (fouling: within 14 days, through the weekly check). A frozen or bucketed probe that already reads like the river is harmless until the river changes, which is why some are caught late or never. False alarms on clean held-out data: ${h.falseTrips} in ${fmt(h.stationMonths, 0)} station-months.</p>
+  <p class="note">"Locked" counts faults caught within 48 h. Frozen and fouled probes run for 14 days and can only be caught by the weekly check, which falls inside that window by design. A probe dropped in tap water is caught at once if the river was clearly salty at that moment (over twice the limit), and not otherwise: then it reads like a fresh river and SaltLock keeps pumping, salty or not, until someone notices. This is the main gap of the watchdog. False alarms on clean held-out data: ${h.falseTrips} in ${fmt(h.stationMonths, 0)} station-months.</p>
 
   <h3>Per station (held-out)</h3>
   <table class="results"><thead><tr><th>Station</th><th>Fresh</th><th>Forecast</th><th>Salty L: SaltLock / float</th><th>Usable h: SaltLock / float</th></tr></thead><tbody>
-  ${r.perStation.map((s) => `<tr><td>${s.name} (${s.site})</td><td>${fmt(100 * s.freshFrac)}%</td><td>${fmt(100 * s.forecastAcc, 1)}%</td>
+  ${r.perStation.map((s) => `<tr><td>${esc(s.name)} (${esc(s.site)})</td><td>${fmt(100 * s.freshFrac)}%</td><td>${fmt(100 * s.forecastAcc, 1)}%</td>
     <td>${fmt(s.saltyS)} / ${fmt(s.saltyF)}</td><td>${fmt(s.usableS)} / ${fmt(s.usableF)}</td></tr>`).join('')}
   </tbody></table>`;
 }

@@ -178,7 +178,8 @@ void Controller::updateForecast(float tank) {
     }
   }
   if (known < kHorizon / 2) return;  // too many gaps to say anything
-  bool freshNow = st_.fault == kOk && st_.ecUs >= 0 && st_.ecUs < cfg_.limitUs * cfg_.startFraction;
+  // Same test, in ADC counts, as the pump start: "fresh now" must mean "the pump may start".
+  bool freshNow = st_.fault == kOk && mem_.ago(0) < startAdc_;
   st_.nextFreshSteps = freshNow ? 0 : first;
   st_.freshStepsNext24h = fresh;
   float hoursLeft = tank * cfg_.tankLiters / cfg_.demandLitersPerHour;

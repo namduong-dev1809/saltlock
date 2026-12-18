@@ -25,20 +25,28 @@ function newSim(st) {
   return s;
 }
 
+// Put the probe back in the river (the sample the firmware reads next is index `status.step`).
+function probeToRiver(s) {
+  const i = Math.min(s.status ? s.status.step : 0, s.st.ec.length - 1);
+  s.uno.setAnalog(0, s.probe.volts(s.st.ec[i]));
+}
+
 function onLine(s, line) {
   s.lines.push(line);
   if (s.lines.length > 200) s.lines.shift();
+  // The firmware has read the standard: back to the river before the next sample can see 1413.
+  if (line.startsWith('cal') && s.hold?.cal) { s.hold.cal = false; probeToRiver(s); }
   const status = parseStatus(line);
   if (!status) return;
   const i = status.step - 1;          // index of the river sample the firmware just read
   if (i >= s.st.ec.length) return;
-  const river = s.st.ec[i];
+  const river = s.st.ec[i], nextRiver = s.st.ec[Math.min(i + 1, s.st.ec.length - 1)];
   s.status = status;
   s.seen[i] = status.ec;
   s.pump[i] = status.pump;
-  const a = s.tankS.step(status.pump, river);
+  const a = s.tankS.step(status.pump, river, nextRiver);
   s.floatOn = floatSwitch(s.floatOn, s.tankF.frac);
-  const b = s.tankF.step(s.floatOn, river);
+  const b = s.tankF.step(s.floatOn, river, nextRiver);
   const t = s.tot;
   t.saltS += a.saltyL; t.saltF += b.saltyL;
   if (!s.tankS.empty) { if (s.tankS.ec < LIMIT_US) t.useS += STEP_H; } else t.emptyS += STEP_H;
@@ -67,10 +75,7 @@ function tick() {
   for (let done = 0; done < target && performance.now() - t0 < 13; done += 2) sim.uno.run(2);
   if (sim.hold && sim.uno.cpu.cycles / 16e3 >= sim.hold.untilMs) {
     sim.uno.press(sim.hold.pin, false);
-    if (sim.hold.cal) {
-      const i = Math.min(sim.status ? sim.status.step : 0, sim.st.ec.length - 1);
-      sim.uno.setAnalog(0, sim.probe.volts(sim.st.ec[i]));
-    }
+    if (sim.hold.cal) probeToRiver(sim);
     sim.hold = null;
   }
   render();
@@ -91,7 +96,6 @@ function sayText(st) {
       'LOOP HIGH': 'the loop reads over 21 mA (short circuit)',
       'PROBE DRY': 'the probe reads less than any real river water: it is in the air',
       'PROBE DROPOUT': 'salty water turned "fresh" in 15 minutes: the probe is probably out of the river',
-      'PROBE STUCK': 'the reading froze for 4 hours while the river moved a lot one tidal day ago',
       'CAL FAILED': 'the probe misread the 1413 µS/cm standard by more than 10%: clean or replace it',
       'CAL OVERDUE': 'the weekly probe check was skipped, and slow fouling is invisible without it',
     }[st.fault] || st.fault;

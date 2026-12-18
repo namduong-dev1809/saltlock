@@ -15,3 +15,14 @@
 - Saturation: salty stations exceed the 10,000 uS/cm transmitter range; a saturated reading is legitimately flat.
 - Stuck-probe detector (frozen 4 h while the same 4 h one tidal day earlier moved): on train data 135-280 false alarms per 20 station-years even when restricted to fresh readings, catching 18% of injected frozen probes. Cause (looked at the raw data): a calm fresh river varies 10-20 uS/cm over 4 h, under one ADC count (14 uS/cm), so it is exactly as flat as a dead probe. Removed. A frozen probe fails the weekly 1413 uS/cm check instead: 393/400 injected on train.
 - Dropout (previous >= 2x limit, new < limit and 6x lower): 5 false trips on train; 161/400 bucket injections caught within 48 h. Ratio 4 gave 13 trips for +3 detections; chosen 2/6 and frozen before running held-out.
+
+## Code review (code-reviewer subagent, 18/12) and what changed
+
+- **Published numbers used dropoutRatio 4, firmware ships 6.** Real bug: the JSONs were from a tuning run. Re-ran replay at the firmware defaults; summarize.py now asserts the replay's thresholds match `saltlock.h`. Held-out false alarms 71 -> 35, sudden faults caught 978 -> 974, bucket 180 -> 176.
+- **"0 L salty pumped" was true by construction**: the pump was decided on reading t and judged against the same reading. Now the water drawn during a step is scored against the river from reading t to t+1 (linear), in replay.cpp and the browser tank. Held-out: SaltLock 16,005 L vs float switch 1,016,651 L (-98.4%), usable hours 91,475 vs 43,452 (+110%). The headline says -98%, not 0.
+- **freshNow compared uS, pump compared ADC counts**: one-count band where the green LED said fresh but the pump would not start, and ration was suppressed. Fixed (counts), test added (42 checks).
+- **Browser cal press could leak 1413 uS into a river sample**: the probe now goes back to the river as soon as the firmware prints its cal line.
+- **main.cpp outputs only updated at the next sample**: a failed check left the relay on up to 15 min. Outputs now applied right after RESET/CAL. RESET is edge-detected and says when it is refused.
+- Results notes: bucket faults are caught only if the river was over 2x the limit at that moment (the main gap); frozen/fouled windows are 14 days by design; totals are 17.6 station-years, not "a year".
+- HTML-escaped station names; replay tank starts like the browser (500 L at 300 uS/cm); removed unused tank-size sweep; added missing includes; data/raw untracked (196 MB, must also be purged from history before the repo goes public).
+- Not changed: calibration faults overwrite a latched dropout (design choice: a good check means a person handled the probe).

@@ -17,8 +17,8 @@ function boot(riverUs) {
 }
 
 test('parses a status line with a two-word fault', () => {
-  const s = parseStatus('step=3 ec=-1 tank=50 pump=0 fault=PROBE STUCK next=-1 fresh24=-1 ration=0 cal=0');
-  assert.equal(s.fault, 'PROBE STUCK');
+  const s = parseStatus('step=3 ec=-1 tank=50 pump=0 fault=PROBE DROPOUT next=-1 fresh24=-1 ration=0 cal=0');
+  assert.equal(s.fault, 'PROBE DROPOUT');
   assert.equal(s.step, 3);
   assert.equal(s.pump, false);
 });

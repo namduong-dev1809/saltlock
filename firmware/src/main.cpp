@@ -37,16 +37,32 @@ void setup() {
   Serial.println(F("SaltLock ready"));
 }
 
+// Drive the relay and lights from the controller's status. Called after every sample and right
+// after an operator action, so a failed check stops the pump now, not at the next sample.
+void applyOutputs(const saltlock::Status& s) {
+  digitalWrite(PIN_PUMP, s.pump);
+  digitalWrite(PIN_FAULT, s.fault != saltlock::kOk);
+  digitalWrite(PIN_BUZZER, s.fault != saltlock::kOk);
+  digitalWrite(PIN_FRESH, s.nextFreshSteps == 0);
+  // amber: steady = ration water; blinking each step = weekly probe check due
+  digitalWrite(PIN_RATION, s.ration || (s.calDue && (steps & 1)));
+}
+
 void loop() {
-  if (digitalRead(PIN_RESET) == LOW && controller.status().fault != saltlock::kOk) {
-    controller.resetFault();
-    Serial.println(F("fault reset by operator"));
+  static bool resetWasDown = false, calWasDown = false;
+  bool resetDown = digitalRead(PIN_RESET) == LOW;
+  if (resetDown && !resetWasDown && controller.status().fault != saltlock::kOk) {
+    controller.resetFault();  // refuses calibration faults: only a good check clears those
+    Serial.println(controller.status().fault == saltlock::kOk ? F("fault reset by operator")
+                                                              : F("reset refused: do the probe check"));
+    applyOutputs(controller.status());
   }
-  static bool calWasDown = false;
+  resetWasDown = resetDown;
   bool calDown = digitalRead(PIN_CAL) == LOW;
   if (calDown && !calWasDown) {
     bool ok = controller.calibrate(analogRead(PIN_PROBE));
     Serial.println(ok ? F("cal ok") : F("cal failed: clean or replace the probe"));
+    applyOutputs(controller.status());
   }
   calWasDown = calDown;
   if (millis() - lastSample < SAMPLE_MS && steps > 0) return;
@@ -56,13 +72,7 @@ void loop() {
   float tank = analogRead(PIN_TANK) / 1023.0f;
   const saltlock::Status& s = controller.step(probe, tank);
   steps++;
-
-  digitalWrite(PIN_PUMP, s.pump);
-  digitalWrite(PIN_FAULT, s.fault != saltlock::kOk);
-  digitalWrite(PIN_BUZZER, s.fault != saltlock::kOk);
-  digitalWrite(PIN_FRESH, s.nextFreshSteps == 0);
-  // amber: steady = ration water; blinking each step = weekly probe check due
-  digitalWrite(PIN_RATION, s.ration || (s.calDue && (steps & 1)));
+  applyOutputs(s);
 
   // One line per step: the browser demo parses it, a person can read it.
   Serial.print(F("step=")); Serial.print(steps);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SaltLock: a pump controller that never fills your tank with salt water</title>
+<title>SaltLock: a river pump that waits for the tide to turn fresh</title>
 <meta name="description" content="Real Arduino firmware running in your browser on real tidal-river data: pumps only fresh water, forecasts the next fresh window, and locks the pump when the probe lies.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -111,7 +111,7 @@
     <li><strong>Forecast.</strong> Tides repeat every 24 h 50 min. The Uno keeps the last 25 hours of readings (230 bytes) and reads tomorrow from yesterday: when fresh water returns, and whether the tank lasts until then. If not, the amber light says <em>ration</em>.</li>
     <li><strong>Watchdog.</strong> Cut cable or short (NAMUR NE 43 limits), probe in air, and salty water that turns "fresh" in one step all lock the pump at once. A frozen reading or slow fouling looks exactly like a calm or freshening river, so no software can see it reliably (a frozen-reading check raised 135 or more false alarms over a year on the 20 training rivers, so it was dropped). Instead the device asks for a weekly check in a 1413 µS/cm standard and locks the pump if the check fails or is skipped.</li>
   </ol>
-  <p>The same <code>saltlock.cpp</code> is compiled three ways: for the Uno (the file running above), natively for 41 unit checks, and into a replay harness that ran it over every 15-minute reading of 2024 for the results above.</p>
+  <p>The same <code>saltlock.cpp</code> is compiled three ways: for the Uno (the file running above), natively for 42 unit checks, and into a replay harness that ran it over every 15-minute reading of 2024 for the results above.</p>
   <h3>Honest limits</h3>
   <ul id="limits">
     <li>Data are from US tidal rivers. The Mekong Delta, where this problem hurts most, publishes salinity as bulletins, not open 15-minute feeds. The tidal physics is the same; the thresholds are configurable.</li>

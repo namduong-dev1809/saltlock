@@ -18,6 +18,11 @@ def main(split_path, heldout_path, train_path, out):
     split = json.loads(Path(split_path).read_text())
     rep = json.loads(Path(heldout_path).read_text())
     train = json.loads(Path(train_path).read_text())
+    # The published numbers must come from the thresholds the shipped firmware uses.
+    hdr = Path("firmware/src/saltlock.h").read_text()
+    for r in (rep, train):
+        assert f"dropoutRatio = {r['dropoutRatio']:g};" in hdr, "replay ran with non-default dropoutRatio"
+        assert f"dropoutFromLimits = {r['dropoutFromLimits']:g};" in hdr, "replay ran with non-default dropoutFromLimits"
     st = rep["stations"]
     def tot(ctrl, key):
         return sum(s[ctrl][key] for s in st)
