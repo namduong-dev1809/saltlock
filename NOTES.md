@@ -19,7 +19,7 @@
 ## Code review (code-reviewer subagent, 18/12) and what changed
 
 - **Published numbers used dropoutRatio 4, firmware ships 6.** Real bug: the JSONs were from a tuning run. Re-ran replay at the firmware defaults; summarize.py now asserts the replay's thresholds match `saltlock.h`. Held-out false alarms 71 -> 35, sudden faults caught 978 -> 974, bucket 180 -> 176.
-- **"0 L salty pumped" was true by construction**: the pump was decided on reading t and judged against the same reading. Now the water drawn during a step is scored against the river from reading t to t+1 (linear), in replay.cpp and the browser tank. Held-out: SaltLock 16,005 L vs float switch 1,016,651 L (-98.4%), usable hours 91,475 vs 43,452 (+110%). The headline says -98%, not 0.
+- **"0 L salty pumped" was true by construction**: the pump was decided on reading t and judged against the same reading. Now the water drawn during a step is scored against the river from reading t to t+1 (linear), in replay.cpp and the browser tank. Held-out: SaltLock 16,005 L vs float switch 1,016,651 L (-98.4%), usable hours 91,475 vs 43,452 (+111%, i.e. 110.5%). The headline says -98%, not 0.
 - **freshNow compared uS, pump compared ADC counts**: one-count band where the green LED said fresh but the pump would not start, and ration was suppressed. Fixed (counts), test added (42 checks).
 - **Browser cal press could leak 1413 uS into a river sample**: the probe now goes back to the river as soon as the firmware prints its cal line.
 - **main.cpp outputs only updated at the next sample**: a failed check left the relay on up to 15 min. Outputs now applied right after RESET/CAL. RESET is edge-detected and says when it is refused.

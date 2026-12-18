@@ -30,7 +30,7 @@ SaltLock sits between a 4–20 mA conductivity probe at the intake and the pump 
 ## Results (held-out rivers, firmware as shipped)
 
 - **Salt water into the tank:** 16,005 L for SaltLock vs 1,016,651 L for the float switch over 17.6 station-years, i.e. 20 rivers over most of 2024 (−98.4%). The remaining salt is the water drawn during the 15 minutes after a fresh reading while the tide turned.
-- **Hours with usable water in the tank:** 91,475 vs 43,452 (+110%).
+- **Hours with usable water in the tank:** 91,475 vs 43,452 (+111%).
 - **Forecast:** fresh or salty over the next 24 hours called right 94.3% of the time. Guessing from the last week's majority gets 87.1%.
 - **Empty tank instead of salty tank:** in long salty spells there is no fresh water to pump, so SaltLock lets the tank run dry (61,353 empty hours). The float switch never runs dry only because it keeps filling with salt water (110,497 hours holding a salty tank vs 1,121 for SaltLock). In 90 of the 94 times the tank ran dry, the amber light had said "ration" at least an hour before, 23.2 h on average.
 - **Injected faults:** cable cut 399/400 caught, probe in air 399/400, fouling 399/400 through the weekly check, frozen probe 394/400. The cable and air misses are the same moment: it fell inside a three-day gap in one gauge's record, so there was nothing to read. A probe dropped in tap water is caught only if the river was clearly salty at that moment: 176/400. That is the biggest gap.
