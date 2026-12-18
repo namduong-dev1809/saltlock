@@ -49,7 +49,9 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .serial summary { cursor: pointer; color: var(--muted); font-family: system-ui, sans-serif; font-size: 14px; margin: 10px 0; }
 table.results { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
 table.results th, table.results td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+table.results td { white-space: nowrap; }
 table.results th:first-child, table.results td:first-child { text-align: left; }
+table.results td:first-child { white-space: normal; }
 table.results thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
 .how li { margin-bottom: 10px; max-width: 860px; }
 footer { color: var(--muted); font-size: 14px; margin: 50px auto 30px; }

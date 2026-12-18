@@ -177,6 +177,8 @@ async function main() {
   for (const b of document.querySelectorAll('.speed button')) b.onclick = () => setSpeed(+b.dataset.speed);
   $('btnReset').onclick = () => press(2);
   $('btnCal').onclick = () => press(8, true);
+  // Phones: a narrower canvas keeps the axis labels readable once it is scaled to the screen.
+  if (innerWidth < 700) { $('chart').width = 560; $('chart').height = 300; }
   if (results) renderResults(results);
   const q = new URLSearchParams(location.search);
   start(Math.min(+(q.get('river') || 0), stations.length - 1));
