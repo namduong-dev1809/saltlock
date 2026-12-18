@@ -30,32 +30,45 @@
 
   <p id="say" class="say" aria-live="polite">Booting the Uno…</p>
 
+  <figure class="chart">
+    <canvas id="chart" width="1100" height="320" aria-label="River conductance, what the probe reported, the limit, pump runs and the forecast"></canvas>
+    <figcaption>
+      <span class="key river">river (USGS)</span>
+      <span class="key seen">what the probe told the Uno</span>
+      <span class="key fc">device forecast: the river one tidal day (24 h 50 min) ago</span>
+      <span class="key lim">700 µS/cm limit</span>
+      <span class="key pump">pump running</span>
+    </figcaption>
+  </figure>
+
   <div class="grid">
     <figure class="board">
-      <svg viewBox="0 0 520 300" role="img" aria-label="River, probe, Arduino, pump and tank">
+      <svg viewBox="0 40 520 260" role="img" aria-label="River, probe, Arduino, pump and tank">
         <rect x="0" y="210" width="150" height="90" id="river" fill="#9cc9e8"/>
         <text x="10" y="290" class="small">river</text>
-        <line x1="70" y1="120" x2="70" y2="250" stroke="#333" stroke-width="3"/>
+        <line x1="70" y1="135" x2="70" y2="250" stroke="#333" stroke-width="3"/>
         <rect x="58" y="245" width="24" height="22" rx="4" fill="#555" id="probe"/>
         <text x="90" y="262" class="small">EC probe</text>
-        <rect x="40" y="60" width="150" height="70" rx="6" fill="#1f6f8b"/>
-        <text x="52" y="82" fill="#fff" class="small">Arduino Uno</text>
-        <text x="52" y="100" fill="#cfe" class="tiny" id="ecText">— µS/cm</text>
-        <circle cx="60" cy="118" r="7" id="ledFresh" class="led"/>
-        <circle cx="85" cy="118" r="7" id="ledRation" class="led"/>
-        <circle cx="110" cy="118" r="7" id="ledFault" class="led"/>
-        <text x="130" y="122" fill="#fff" class="tiny">fresh · ration · fault</text>
-        <rect x="230" y="70" width="70" height="50" rx="6" fill="#eee" stroke="#333"/>
-        <text x="243" y="100" class="small" id="relayText">relay off</text>
-        <line x1="190" y1="95" x2="230" y2="95" stroke="#333" stroke-width="2"/>
-        <path d="M150 250 H330 V200" fill="none" stroke="#666" stroke-width="6" id="pipe"/>
+        <rect x="30" y="50" width="170" height="85" rx="6" fill="#1f6f8b"/>
+        <text x="42" y="70" fill="#fff" class="small">Arduino Uno</text>
+        <text x="42" y="88" fill="#cfe" class="tiny" id="ecText">— µS/cm</text>
+        <circle cx="58" cy="106" r="7" id="ledFresh" class="led"/>
+        <circle cx="113" cy="106" r="7" id="ledRation" class="led"/>
+        <circle cx="168" cy="106" r="7" id="ledFault" class="led"/>
+        <text x="58" y="127" fill="#fff" class="tiny" text-anchor="middle">fresh</text>
+        <text x="113" y="127" fill="#fff" class="tiny" text-anchor="middle">ration</text>
+        <text x="168" y="127" fill="#fff" class="tiny" text-anchor="middle">fault</text>
+        <rect x="235" y="70" width="70" height="50" rx="6" fill="#eee" stroke="#333"/>
+        <text x="270" y="100" class="small" text-anchor="middle" id="relayText">relay off</text>
+        <line x1="200" y1="95" x2="235" y2="95" stroke="#333" stroke-width="2"/>
+        <path d="M150 250 H330 V206" fill="none" stroke="#666" stroke-width="6" id="pipe"/>
         <circle cx="330" cy="190" r="16" fill="#ddd" stroke="#333" id="pumpBody"/>
-        <text x="312" y="225" class="tiny">pump</text>
-        <line x1="300" y1="95" x2="330" y2="174" stroke="#333" stroke-width="2"/>
+        <text x="352" y="215" class="tiny">pump</text>
+        <line x1="290" y1="120" x2="322" y2="176" stroke="#333" stroke-width="2"/>
         <path d="M346 190 H400 V60" fill="none" stroke="#666" stroke-width="6"/>
         <rect x="390" y="60" width="110" height="200" fill="#fff" stroke="#333" stroke-width="2"/>
         <rect x="392" y="160" width="106" height="98" id="water" fill="#7fb8de"/>
-        <text x="400" y="285" class="small" id="tankText">tank</text>
+        <text x="445" y="285" class="small" text-anchor="middle" id="tankText">tank</text>
       </svg>
       <figcaption id="tankCaption"></figcaption>
     </figure>
@@ -81,16 +94,6 @@
     </div>
   </div>
 
-  <figure class="chart">
-    <canvas id="chart" width="1100" height="320" aria-label="River conductance, what the probe reported, the limit, pump runs and the forecast"></canvas>
-    <figcaption>
-      <span class="key river">river (USGS)</span>
-      <span class="key seen">what the probe told the Uno</span>
-      <span class="key fc">device forecast: the river one tidal day (24 h 50 min) ago</span>
-      <span class="key lim">700 µS/cm limit</span>
-      <span class="key pump">pump running</span>
-    </figcaption>
-  </figure>
 
   <details class="serial"><summary>Serial monitor (raw firmware output)</summary><pre id="serial"></pre></details>
 </section>

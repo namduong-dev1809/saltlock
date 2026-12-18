@@ -102,6 +102,7 @@ function sayText(st) {
   const cal = st.cal ? ' Weekly probe check is due.' : '';
   if (st.pump) return [`Pumping: the river is at ${ec}, under the ${LIMIT_US} limit.${cal}`, 'fresh'];
   if (st.next === 0) return [`River fresh (${ec}), tank full: pump resting.${cal}`, 'fresh'];
+  if (st.ec < LIMIT_US) return [`River at ${ec}: under the ${LIMIT_US} limit but not by much. The pump starts only below ${LIMIT_US * 0.9}, so it does not chatter on and off.${cal}`, 'salt'];
   const when = st.next > 0 ? `Fresh water expected in ${hoursText(st.next)}, if today repeats yesterday's tide.` : st.next === -1 && st.fresh24 === 0 ? 'No fresh water expected in the next 24 hours.' : 'Still learning the tide (needs one day).';
   const ration = st.ration ? ' The tank will not last that long: ration water.' : '';
   return [`Waiting: the river is salty (${ec}). ${when}${ration}${cal}`, 'salt'];

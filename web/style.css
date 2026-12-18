@@ -38,7 +38,7 @@ button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .compare th, .compare td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; font-variant-numeric: tabular-nums; }
 .compare th:first-child, .compare td:first-child { text-align: left; }
 .note { font-size: 13px; color: var(--muted); margin: 4px 0; }
-.chart { margin: 18px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.chart { margin: 0 0 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
 .chart canvas { width: 100%; height: auto; display: block; }
 .chart figcaption { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; padding: 6px 4px 0; }
 .key::before { content: ""; display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; }
