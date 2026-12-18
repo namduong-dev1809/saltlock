@@ -28,8 +28,8 @@ export const ease = Easing.bezier(0.33, 1, 0.68, 1);
 export const prog = (t: number, t0: number, dur = 0.5) => ease(Math.max(0, Math.min(1, (t - t0) / dur)));
 export const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
-export const Count: React.FC<{ to: number; t: number; t0: number; dur?: number; suffix?: string; prefix?: string }> = ({ to, t, t0, dur = 1.2, suffix = "", prefix = "" }) => (
-  <>{prefix}{fmt(to * prog(t, t0, dur))}{suffix}</>
+export const Count: React.FC<{ to: number; t: number; t0: number; dur?: number; suffix?: string; prefix?: string }> = ({ to, t, t0, dur = 0.6, suffix = "", prefix = "" }) => (
+  <>{prefix}{fmt(to)}{suffix}</>
 );
 
 // Chapter pill, top-left corner (fits in the margin beside the page column on LIVE frames).

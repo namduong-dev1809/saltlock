@@ -35,7 +35,7 @@ const js = async expr => {
   return r.result?.result?.value;
 };
 await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); // never record a stale page
-await send('Page.addScriptToEvaluateOnNewDocument', { source: "addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='::-webkit-scrollbar{display:none}html{scrollbar-width:none}';document.head.append(s)})" });
+await send('Page.addScriptToEvaluateOnNewDocument', { source: "addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='::-webkit-scrollbar{display:none}html{scrollbar-width:none}#say{font-size:28px!important;line-height:1.3!important}';document.head.append(s)})" });
 
 // ---- per-scene state ----
 let t0 = 0, words = [], events = [], mouse = [W / 2 / DSF, H / 2 / DSF];
@@ -56,7 +56,7 @@ const rectOf = async el => {
 };
 const toScreen = r => r.map(v => Math.round(v * DSF));
 // Named element rects (screen px) so the overlay layer can place boxes and labels. Call again after every scroll.
-const RECTS = { say: '#say', chart: '#chart', figure: '.chart', board: '.board', side: '.side', compare: '.compare', cSaltS: '#cSaltS', cSaltF: '#cSaltF', cUseS: '#cUseS', cUseF: '#cUseF', station: '#station', faults: '#faults', ledFault: '#ledFault', tank: '#tankText' };
+const RECTS = { say: '#say', chart: '#chart', figure: '.chart', board: '.board', side: '.side', compare: '.compare', cSaltS: '#cSaltS', cSaltF: '#cSaltF', cUseS: '#cUseS', cUseF: '#cUseF', station: '#station', faults: '#faults', ledFault: '#ledFault', btnCal: '#btnCal', tank: '#tankText' };
 const snap = async () => {
   const rects = {};
   for (const [k, sel] of Object.entries(RECTS)) { const r = await js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()`); if (r) rects[k] = toScreen(r); }
@@ -117,7 +117,7 @@ const SCENES = {
       await moveTo(40, 700, 60);
       await js(`scrollTo({top:${Y.A},behavior:'instant'})`); await sleep(150);
     },
-    run: async () => { await snap(); mark('view-A'); },
+    run: async () => { await snap(); mark('view-A'); await at('controller', 0, 0.5); await go('B'); },
   },
   3: {
     setup: async () => { await open('river=0'); await device(); },
@@ -133,24 +133,23 @@ const SCENES = {
       await snap(); mark('view-A');
       await at('Cut', 0, 1.6); await go('B');
       await click(btn('Cut the cable')); mark('cut');
-      await sleep(900); await go('A'); await until(sayHas('Pump locked'), 8000); mark('cut-locked');
+      await sleep(1300); await go('A'); await until(sayHas('Pump locked'), 8000); mark('cut-locked');
       await at('unlocks', 0, 1.8); await go('B');
       await click(btn('Probe OK')); mark('ok');
-      await sleep(500); await go('A'); await until(`!${sayHas('Pump locked')}`); mark('unlocked');
+      await sleep(1300); await go('A'); await until(`!${sayHas('Pump locked')}`); mark('unlocked');
       await at('tap', 0, 0.2); await salty(); await speed(0); await go('B');
       await click(btn('Put probe in a bucket of tap water')); mark('bucket');
-      await speed(1); await sleep(300); await go('A'); await until(sayHas('Pump locked')); mark('bucket-locked');
+      await speed(1); await sleep(1300); await go('A'); await until(sayHas('Pump locked')); mark('bucket-locked');
       await at('checks', 0, 1.6); await go('B');
       await click(btn('Probe OK')); mark('ok2');
       await at('reset', 0, 1.0);
       await click(btn('Press RESET')); mark('reset');
-      await sleep(700); await go('A');
-      await at('fouling', 0, 1.6); await go('B');
+      await at('fouling', 0, 0.8);
       await click(btn('Foul the probe')); mark('foul');
-      await sleep(900); await go('A');
-      await at('standard', 0, 1.8); await go('B');
+      await sleep(1300); await go('A');
+      await at('standard', 0, 1.4); await go('B');
       await click(btn('Weekly check')); mark('cal');
-      await sleep(600); await go('A');
+      await sleep(1300); await go('A');
       await until(sayHas('CAL FAILED') + `||${sayHas('misread')}`); mark('cal-failed');
     },
   },

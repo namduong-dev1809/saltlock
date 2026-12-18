@@ -8,7 +8,7 @@ import { Close, Hook, How, Results, SceneProps, Veto, Watchdog, What } from "./s
 
 export const OUTRO = 4.5; // seconds
 export const ORDER = [1, 2, 3, 4, 6, 5, 7]; // How before Results: the pill reads Problem, Demo, How, Results
-export const TAIL = 0.6; // silence after the last word
+export const TAIL = (n: number) => (n === 1 || n === 5 ? 2.2 : 0.6); // silence after the last word; longer where the last sentence lands a headline number
 const COMP: Record<number, React.FC<SceneProps>> = { 1: Hook, 2: What, 3: Veto, 4: Watchdog, 5: Results, 6: How, 7: Close };
 
 export type SceneData = { n: number; words: Word[]; rec?: Rec; frames: number };

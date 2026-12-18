@@ -8,7 +8,7 @@ const get = <T,>(f: string) => fetch(staticFile(f)).then((r) => r.json() as Prom
 const load = async (n: number): Promise<SceneData> => {
   const words = await get<SceneData["words"]>(`words-${n}.json`);
   const rec = LIVE.has(n) ? await get<NonNullable<SceneData["rec"]>>(`events-${n}.json`) : undefined;
-  return { n, words, rec, frames: Math.ceil((wend(words) + TAIL) * FPS) };
+  return { n, words, rec, frames: Math.ceil((wend(words) + TAIL(n)) * FPS) };
 };
 
 export const Root: React.FC = () => (

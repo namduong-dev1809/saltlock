@@ -15,21 +15,24 @@ export type Results = {
 export type Facts = { tests: number; ramBytes: number };
 export type Data = { results: Results; facts: Facts };
 
-// One horizontal bar with a label above and a headline value at its end.
-export const Bar: React.FC<{ label: string; value: number; max: number; color: string; t: number; t0: number; dur?: number; unit?: string; y: number; x?: number; width?: number; hideValue?: boolean }> = ({
-  label, value, max, color, t, t0, dur = 1.2, unit = "", y, x = 150, width = 1000, hideValue = false,
+// One horizontal bar: label and empty track are visible from the first frame; the fill and the value arrive at t0 and finish within 0.6 s.
+export const Bar: React.FC<{ label: string; value: number; max: number; color: string; t: number; t0: number; dur?: number; unit?: string; y: number; x?: number; width?: number; format?: (v: number) => string }> = ({
+  label, value, max, color, t, t0, dur = 0.6, unit = "", y, x = 150, width = 1000, format,
 }) => {
-  const p = prog(t, t0, dur);
-  if (t < t0) return null;
+  const p = t < t0 ? 0 : prog(t, t0, dur);
   const w = Math.max(6, (value / max) * width * p);
+  const txt = format ? format(value) : fmt(value); // final value from the first frame; only the bar grows
+  const vo = t < t0 ? 0 : prog(t, t0, 0.2);
   return (
-    <div style={{ position: "absolute", left: x, top: y, opacity: Math.min(1, (t - t0) / 0.2) }}>
+    <div style={{ position: "absolute", left: x, top: y }}>
       <div style={{ fontSize: 38, fontWeight: 600, color: C.muted, marginBottom: 8 }}>{label}</div>
       <div style={{ display: "flex", alignItems: "center" }}>
-        <div style={{ width: w, height: 84, background: color, borderRadius: 10 }} />
-        {!hideValue && <div style={{ marginLeft: 24, fontSize: 76, fontWeight: 800, color, lineHeight: 1, whiteSpace: "nowrap" }}>
-          {fmt(value * p)}<span style={{ fontSize: 40, fontWeight: 600, marginLeft: 10 }}>{unit}</span>
-        </div>}
+        <div style={{ position: "relative", width, height: 84, background: "#ebe5d8", borderRadius: 10, flex: "none" }}>
+          {p > 0 && <div style={{ width: w, height: 84, background: color, borderRadius: 10 }} />}
+        </div>
+        <div style={{ marginLeft: 24, fontSize: 76, fontWeight: 800, color, lineHeight: 1, whiteSpace: "nowrap", opacity: vo, transform: `scale(${0.94 + 0.06 * vo})`, transformOrigin: "0 50%" }}>
+          {txt}<span style={{ fontSize: 40, fontWeight: 600, marginLeft: 10 }}>{unit}</span>
+        </div>
       </div>
     </div>
   );
@@ -44,7 +47,7 @@ export const Title: React.FC<{ children: React.ReactNode; t: number; t0: number;
 
 export const Big: React.FC<{ children: React.ReactNode; color: string; t: number; t0: number; x: number; y: number; size?: number; label?: string }> = ({ children, color, t, t0, x, y, size = 150, label }) => {
   if (t < t0) return null;
-  const p = prog(t, t0, 0.35);
+  const p = prog(t, t0, 0.2);
   return (
     <div style={{ position: "absolute", left: x, top: y, opacity: p, transform: `scale(${0.92 + 0.08 * p})`, transformOrigin: "0 50%" }}>
       <div style={{ fontSize: size, fontWeight: 800, color, lineHeight: 1 }}>{children}</div>
