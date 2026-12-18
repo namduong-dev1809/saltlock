@@ -92,7 +92,7 @@ const device = async () => { await js(`scrollTo(0, document.querySelector('.tool
 
 const SCENES = {
   1: { // hook: bucket while salty -> lock
-    setup: async () => { await open('river=0'); await device(); await salty(); await click($('[data-speed="0"]'), { focusAfter: false }); },
+    setup: async () => { await open('river=0'); await device(); await salty(); await js(`${$('[data-speed="0"]')}.click()`); },
     run: async () => {
       await focus($('.grid'), 10);
       await at('bucket', 0, 1.0);
@@ -136,8 +136,9 @@ const SCENES = {
       await click(btn('Probe OK'));
       await until(`!${sayHas('Pump locked')}`); await focus($('.grid'), 10);
       await at('tap', 0, 1.0);
-      await salty();
+      await salty(); await js(`${$('[data-speed="0"]')}.click()`);
       await click(btn('Put probe in a bucket'));
+      await click($('[data-speed="1"]'), { focusAfter: false });
       await until(sayHas('Pump locked')); await focus($('#say'), 20);
       await at('checks', 0, 0.8);
       await click(btn('Probe OK'));
@@ -155,7 +156,7 @@ const SCENES = {
     setup: async () => { await open(''); await js(`${$('#results')}.scrollIntoView()`); await sleep(400); },
     run: async () => {
       await focus($('#resultsIntro'), 20);
-      await at('Zero', 0, 0.6); await focus(`document.querySelector('#resultsBody table tr:nth-child(2)')`, 10);
+      await at('Sixteen', 0, 0.6); await focus(`document.querySelector('#resultsBody table tr:nth-child(2)')`, 10);
       await at('Usable', 0, 0.3); await focus(`document.querySelector('#resultsBody table tr:nth-child(3)')`, 10);
       await at('empty', 0, 0.3); await focus(`document.querySelector('#resultsBody table')`, 10);
       await at('ninety', 0, 0.6); await focus(`document.querySelector('#resultsBody .note')`, 20);
