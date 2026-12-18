@@ -26,3 +26,7 @@
 - Results notes: bucket faults are caught only if the river was over 2x the limit at that moment (the main gap); frozen/fouled windows are 14 days by design; totals are 17.6 station-years, not "a year".
 - HTML-escaped station names; replay tank starts like the browser (500 L at 300 uS/cm); removed unused tank-size sweep; added missing includes; data/raw untracked (196 MB, must also be purged from history before the repo goes public).
 - Not changed: calibration faults overwrite a latched dropout (design choice: a good check means a person handled the probe).
+
+## Submitted (18/12/2026)
+- Devpost: https://devpost.com/software/saltlock (GenHacks, Robotics & IoT track). Editable until 27/12/2026 05:00 GMT+7.
+- Demo https://namduong-dev1809.github.io/saltlock/ · Repo https://github.com/namduong-dev1809/saltlock · Video https://youtu.be/c1_kOcRDpLs
