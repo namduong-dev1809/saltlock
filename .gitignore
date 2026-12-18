@@ -9,3 +9,8 @@ submission/video/remotion/out/
 submission/video/rec/*.mp4
 submission/video/rec/*.mp3
 submission/video/*.mp4
+PLAN.md
+CLAUDE.md
+research/agy-round*.md
+research/ideation.md
+.claude/
