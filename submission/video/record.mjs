@@ -33,6 +33,7 @@ const js = async expr => {
   if (r.result?.exceptionDetails) throw new Error(`${expr}: ${r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text}`);
   return r.result?.result?.value;
 };
+await send('Network.enable'); await send('Network.setCacheDisabled', { cacheDisabled: true }); // never record a stale page
 await send('Page.addScriptToEvaluateOnNewDocument', { source: "addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='::-webkit-scrollbar{display:none}html{scrollbar-width:none}';document.head.append(s)})" });
 
 // ---- per-scene state ----
