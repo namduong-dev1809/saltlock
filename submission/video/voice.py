@@ -1,11 +1,12 @@
 """Narration per scene with word timings (edge-tts WordBoundary).
 
-Usage: ~/.venvs/whisper/bin/python submission/video/voice.py
+Usage: ~/.venvs/whisper/bin/python submission/video/voice.py [scene ...]
 Output: submission/video/rec/voice-N.mp3 and words-N.json ([{"t": start_s, "d": dur_s, "w": word}]).
 """
 import asyncio
 import json
 import re
+import sys
 from pathlib import Path
 
 import edge_tts
@@ -36,8 +37,10 @@ async def one(n: int, text: str) -> None:
 
 async def main() -> None:
     OUT.mkdir(exist_ok=True)
+    want = {int(a) for a in sys.argv[1:]}
     for n, text in enumerate(parts(), 1):
-        await one(n, text)
+        if not want or n in want:
+            await one(n, text)
 
 
 asyncio.run(main())

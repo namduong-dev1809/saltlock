@@ -108,7 +108,7 @@
   <h2>How it works</h2>
   <ol class="how">
     <li><strong>Veto.</strong> A 4–20 mA conductivity transmitter sits at the intake. The pump may start only under 90% of the limit and must stop at the limit or when the tank is full.</li>
-    <li><strong>Forecast.</strong> Tides repeat every 24 h 50 min. The Uno keeps the last 25 hours of readings (230 bytes) and reads tomorrow from yesterday: when fresh water returns, and whether the tank lasts until then. If not, the amber light says <em>ration</em>.</li>
+    <li><strong>Forecast.</strong> Tides repeat every 24 h 50 min. The Uno keeps the last tidal day of readings (100 readings, 202 bytes of RAM) and reads tomorrow from yesterday: when fresh water returns, and whether the tank lasts until then. If not, the amber light says <em>ration</em>.</li>
     <li><strong>Watchdog.</strong> Cut cable or short (NAMUR NE 43 limits), probe in air, and salty water that turns "fresh" in one step all lock the pump at once. A frozen reading or slow fouling looks exactly like a calm or freshening river, so no software can see it reliably (a frozen-reading check raised 135 or more false alarms over a year on the 20 training rivers, so it was dropped). Instead the device asks for a weekly check in a 1413 µS/cm standard and locks the pump if the check fails or is skipped.</li>
   </ol>
   <p>The same <code>saltlock.cpp</code> is compiled three ways: for the Uno (the file running above), natively for 42 unit checks, and into a replay harness that ran it over every 15-minute reading of 2024 for the results above.</p>

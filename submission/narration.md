@@ -16,7 +16,7 @@ A controller is only as honest as its probe. Cut the cable, and the current loop
 The thresholds were tuned on twenty rivers. Every number here comes from twenty others, over all of twenty twenty four. Sixteen thousand liters of salty water, against more than a million. Usable water for twice as many hours. The cost is real. In long salty spells, SaltLock leaves the tank empty instead of salty, and the amber ration light warned ahead in ninety of ninety four of those times. Faults injected into the real data: a cut cable, a probe in air, and fouling are caught almost every time. A probe in tap water is caught only when the river was salty.
 
 ## 6 · How it is built
-One C plus plus file, compiled three ways: for the Uno, for forty one unit checks, and for a replay over every reading. A full tidal day of memory fits in two hundred thirty bytes of RAM.
+One C plus plus file, compiled three ways: for the Uno, for forty two unit checks, and for a replay over every reading. A full tidal day of readings fits in about two hundred bytes of RAM.
 
 ## 7 · Close
 The data are from US rivers, and the hardware is emulated. The places that need this most, like the Mekong Delta, are next. SaltLock. Pump fresh water, or do not pump.
