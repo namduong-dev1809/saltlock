@@ -4,225 +4,213 @@
  "pumpLph": 1000,
  "demandLph": 10,
  "seed": 2612,
- "nTrain": 19,
+ "nTrain": 20,
  "nHeldout": 20,
  "watchdog": {
-  "stuckMinPastSpan": 30,
   "dropoutRatio": 4,
   "dropoutFromLimits": 2
  },
  "heldout": {
   "saltyL": {
    "saltlock": 0,
-   "floatSwitch": 875141
+   "floatSwitch": 1014867
   },
   "usableH": {
-   "saltlock": 30852.5,
-   "floatSwitch": 57559.5
+   "saltlock": 92596.0,
+   "floatSwitch": 43522.75
   },
   "overLimitH": {
    "saltlock": 0.0,
-   "floatSwitch": 100253.25
+   "floatSwitch": 110425.75
   },
   "emptyH": {
-   "saltlock": 126960.25,
+   "saltlock": 61352.5,
    "floatSwitch": 0.0
   },
-  "knownH": 157812.75,
-  "stationMonths": 216.016138304862,
+  "knownH": 153948.5,
+  "stationMonths": 210.72670280332895,
   "forecast": {
-   "n": 3935619,
-   "acc": 0.9427059180271261,
-   "majorityAcc": 0.8902675973461862
+   "n": 14543956,
+   "acc": 0.9432455539469453,
+   "majorityAcc": 0.8720615030669784
   },
-  "falseTrips": 17,
+  "falseTrips": 71,
   "faults": {
    "open": {
     "n": 400,
-    "detected": 397,
-    "meanLatencyH": 0.011083123425692697,
+    "detected": 399,
+    "meanLatencyH": 0.09323308270676692,
     "saltyLWith": 0,
     "saltyLWithout": 0,
     "saltyLNoFault": 0
    },
    "air": {
     "n": 400,
-    "detected": 397,
-    "meanLatencyH": 0.011083123425692697,
+    "detected": 399,
+    "meanLatencyH": 0.09323308270676692,
     "saltyLWith": 0,
-    "saltyLWithout": 297595,
+    "saltyLWithout": 289369,
     "saltyLNoFault": 0
    },
    "bucket": {
     "n": 400,
-    "detected": 313,
-    "meanLatencyH": 0.4798722044728434,
-    "saltyLWith": 36518,
-    "saltyLWithout": 297595,
+    "detected": 180,
+    "meanLatencyH": 0.0,
+    "saltyLWith": 79340,
+    "saltyLWithout": 289369,
     "saltyLNoFault": 0
    },
    "stuck": {
     "n": 400,
-    "detected": 319,
-    "meanLatencyH": 0.8707210031347962,
-    "saltyLWith": 27673,
-    "saltyLWithout": 40924,
+    "detected": 394,
+    "meanLatencyH": 81.777461928934,
+    "saltyLWith": 39656,
+    "saltyLWithout": 124342,
     "saltyLNoFault": 0
    },
    "drift": {
     "n": 400,
-    "detected": 400,
-    "meanLatencyH": 48.1245,
-    "saltyLWith": 11684,
-    "saltyLWithout": 235216,
+    "detected": 399,
+    "meanLatencyH": 150.65436090225566,
+    "saltyLWith": 40914,
+    "saltyLWithout": 269210,
     "saltyLNoFault": 0
    }
   },
   "faultsCaught": {
-   "n": 1600,
-   "detected": 1426
+   "n": 1200,
+   "detected": 978
   },
   "ration": {
-   "episodes": 59,
-   "followedByEmpty": 24,
-   "emptyOnsets": 35,
-   "warnedOnsets": 24,
-   "meanLeadH": 21.00916666666667
+   "episodes": 125,
+   "followedByEmpty": 90,
+   "emptyOnsets": 94,
+   "warnedOnsets": 90,
+   "meanLeadH": 23.18888888888889
   }
  },
- "trainFalseTrips": 15,
+ "trainFalseTrips": 13,
  "perStation": [
   {
    "site": "01194750",
    "name": "CONNECTICUT RIVER AT ESSEX, CT",
    "freshFrac": 0.65,
-   "forecastAcc": 0.892,
+   "forecastAcc": 0.9237,
    "saltyS": 0,
    "saltyF": 29520,
-   "usableS": 268.5,
+   "usableS": 8018.5,
    "usableF": 4201.25,
-   "falseTrips": 1
+   "falseTrips": 0
   },
   {
-   "site": "01480065",
-   "name": "CHRISTINA RIVER AT NEWPORT, DE",
-   "freshFrac": 0.6678,
-   "forecastAcc": 0.9772,
+   "site": "01477050",
+   "name": "DELAWARE RIVER AT CHESTER PA",
+   "freshFrac": 0.7814,
+   "forecastAcc": 0.9939,
    "saltyS": 0,
-   "saltyF": 23438,
-   "usableS": 5190.0,
-   "usableF": 4625.75,
+   "saltyF": 18655,
+   "usableS": 6849.25,
+   "usableF": 6675.25,
+   "falseTrips": 0
+  },
+  {
+   "site": "01482100",
+   "name": "DELAWARE RIVER AT DEL MEM BRIDGE AT WILMINGTON DE",
+   "freshFrac": 0.4171,
+   "forecastAcc": 0.9734,
+   "saltyS": 0,
+   "saltyF": 50098,
+   "usableS": 4598.0,
+   "usableF": 3409.0,
    "falseTrips": 0
   },
   {
    "site": "01483050",
    "name": "Alloway Creek at Hancocks Bridge NJ",
    "freshFrac": 0.143,
-   "forecastAcc": 0.9632,
+   "forecastAcc": 0.9662,
    "saltyS": 0,
    "saltyF": 56785,
    "usableS": 1829.25,
    "usableF": 789.25,
-   "falseTrips": 1
+   "falseTrips": 0
   },
   {
    "site": "01483740",
    "name": "ST JONES RIVER AT LEBANON, DE",
    "freshFrac": 0.1152,
-   "forecastAcc": 0.7835,
+   "forecastAcc": 0.9608,
    "saltyS": 0,
    "saltyF": 67740,
-   "usableS": 662.75,
+   "usableS": 1832.0,
    "usableF": 276.75,
-   "falseTrips": 1
+   "falseTrips": 0
   },
   {
    "site": "01484080",
    "name": "MURDERKILL RIVER AT FREDERICA, DE",
    "freshFrac": 0.221,
-   "forecastAcc": 0.7986,
+   "forecastAcc": 0.924,
    "saltyS": 0,
    "saltyF": 67675,
-   "usableS": 266.5,
+   "usableS": 4557.25,
    "usableF": 410.0,
-   "falseTrips": 1
+   "falseTrips": 0
   },
   {
    "site": "02110777",
    "name": "AIW AT HIGHWAY 9 AT NIXONS CROSSROADS, SC",
    "freshFrac": 0.4378,
-   "forecastAcc": 0.534,
+   "forecastAcc": 0.9049,
    "saltyS": 0,
    "saltyF": 48910,
-   "usableS": 89.75,
+   "usableS": 8108.0,
    "usableF": 1196.5,
-   "falseTrips": 1
-  },
-  {
-   "site": "02171905",
-   "name": "SOUTH SANTEE R AT STATE PIER NR MCCLELLANVILLE, SC",
-   "freshFrac": 0.5188,
-   "forecastAcc": 0.9753,
-   "saltyS": 0,
-   "saltyF": 42675,
-   "usableS": 2401.25,
-   "usableF": 3175.5,
-   "falseTrips": 1
+   "falseTrips": 24
   },
   {
    "site": "021720508",
    "name": "COOPER RIVER ABOVE GOOSE CREEK, SC",
    "freshFrac": 0.8301,
-   "forecastAcc": 0.8973,
+   "forecastAcc": 0.8875,
    "saltyS": 0,
    "saltyF": 15478,
-   "usableS": 3560.75,
+   "usableS": 8693.75,
    "usableF": 7193.75,
-   "falseTrips": 1
+   "falseTrips": 5
   },
   {
-   "site": "02172053",
-   "name": "COOPER R AT MOBAY NR N CHARLESTON, SC",
-   "freshFrac": 0.3188,
-   "forecastAcc": 0.8575,
+   "site": "02198920",
+   "name": "SAVANNAH RIVER AT GA 25, AT PORT WENTWORTH, GA",
+   "freshFrac": 0.4709,
+   "forecastAcc": 0.9255,
    "saltyS": 0,
-   "saltyF": 59608,
-   "usableS": 291.75,
-   "usableF": 17.5,
-   "falseTrips": 1
+   "saltyF": 46650,
+   "usableS": 8487.25,
+   "usableF": 677.5,
+   "falseTrips": 18
   },
   {
-   "site": "02198950",
-   "name": "MIDDLE RIVER AT GA 25 AT PORT WENTWORTH, GA",
-   "freshFrac": 0.4638,
-   "forecastAcc": 0.881,
+   "site": "02198955",
+   "name": "MIDDLE RIVER AT FISH HOLE AT PORT WENTWORTH, GA",
+   "freshFrac": 0.1969,
+   "forecastAcc": 0.9305,
    "saltyS": 0,
-   "saltyF": 48062,
-   "usableS": 118.25,
-   "usableF": 1276.0,
-   "falseTrips": 1
+   "saltyF": 70855,
+   "usableS": 7302.75,
+   "usableF": 0.0,
+   "falseTrips": 3
   },
   {
-   "site": "021989792",
-   "name": "LITTLE BACK RIVER AT GA 25 AT PORT WENTWORTH, GA",
-   "freshFrac": 0.8862,
-   "forecastAcc": 0.9565,
+   "site": "02244040",
+   "name": "ST. JOHNS R AT BUFFALO BLUFF NEAR SATSUMA, FL",
+   "freshFrac": 0.3571,
+   "forecastAcc": 0.9482,
    "saltyS": 0,
-   "saltyF": 10148,
-   "usableS": 1141.0,
-   "usableF": 6913.0,
-   "falseTrips": 1
-  },
-  {
-   "site": "022462002",
-   "name": "DURBIN CREEK NEAR FRUIT COVE, FL",
-   "freshFrac": 0.8878,
-   "forecastAcc": 0.9722,
-   "saltyS": 0,
-   "saltyF": 9738,
-   "usableS": 4173.0,
-   "usableF": 7549.25,
-   "falseTrips": 1
+   "saltyF": 56272,
+   "usableS": 2946.5,
+   "usableF": 3172.5,
+   "falseTrips": 0
   },
   {
    "site": "02246459",
@@ -236,81 +224,92 @@
    "falseTrips": 0
   },
   {
-   "site": "02246751",
-   "name": "BROWARD RIVER BL BISCAYNE BLVD NR JACKSONVILLE, FL",
-   "freshFrac": 0.4633,
-   "forecastAcc": 0.8829,
+   "site": "02246518",
+   "name": "POTTSBURG CRK AT US90 NR S. JACKSONVILLE, FL",
+   "freshFrac": 0.4243,
+   "forecastAcc": 0.9386,
    "saltyS": 0,
-   "saltyF": 47112,
-   "usableS": 319.5,
-   "usableF": 3341.5,
-   "falseTrips": 1
+   "saltyF": 50785,
+   "usableS": 2504.0,
+   "usableF": 1528.5,
+   "falseTrips": 0
   },
   {
-   "site": "02304510",
-   "name": "HILLSBOROUGH RIVER AT ROWLETT PK DR NEAR TAMPA FL",
-   "freshFrac": 0.713,
-   "forecastAcc": 0.9928,
+   "site": "02301718",
+   "name": "ALAFIA RIVER AT US 301 AT RIVERVIEW, FL",
+   "freshFrac": 0.2385,
+   "forecastAcc": 0.9728,
    "saltyS": 0,
-   "saltyF": 25112,
-   "usableS": 977.25,
-   "usableF": 5748.5,
-   "falseTrips": 1
+   "saltyF": 67640,
+   "usableS": 2608.0,
+   "usableF": 1167.25,
+   "falseTrips": 0
   },
   {
    "site": "02310743",
    "name": "HUNTER SPR RUN AT BEACH LANE AT CRYSTAL RIVER FL",
    "freshFrac": 0.7667,
-   "forecastAcc": 0.8579,
+   "forecastAcc": 0.8682,
    "saltyS": 0,
    "saltyF": 18368,
-   "usableS": 5505.0,
+   "usableS": 7018.75,
    "usableF": 4854.25,
-   "falseTrips": 1
+   "falseTrips": 0
   },
   {
-   "site": "02313700",
-   "name": "WACCASASSA RIVER NR GULF HAMMOCK, FLA.",
-   "freshFrac": 0.4966,
-   "forecastAcc": 0.8235,
+   "site": "073745258",
+   "name": "Cow Bayou at American Bay nr Pointe-A-La-Hache, LA",
+   "freshFrac": 0.6435,
+   "forecastAcc": 0.9459,
    "saltyS": 0,
-   "saltyF": 39890,
-   "usableS": 250.5,
-   "usableF": 2019.25,
-   "falseTrips": 1
+   "saltyF": 32000,
+   "usableS": 3402.25,
+   "usableF": 2644.75,
+   "falseTrips": 0
   },
   {
-   "site": "07374527",
-   "name": "Northeast Bay Gardene near Point-A-LA-Hache, LA",
-   "freshFrac": 0.1685,
-   "forecastAcc": 0.9609,
+   "site": "08041820",
+   "name": "Sabine Lk site SAB1 nr Groves, TX",
+   "freshFrac": 0.2376,
+   "forecastAcc": 0.9625,
    "saltyS": 0,
-   "saltyF": 73220,
-   "usableS": 1097.25,
-   "usableF": 587.0,
+   "saltyF": 66952,
+   "usableS": 2836.75,
+   "usableF": 1480.5,
    "falseTrips": 0
   },
   {
    "site": "08041910",
    "name": "Sabine Lk site SAB2 nr Sabine Pass, TX",
    "freshFrac": 0.1068,
-   "forecastAcc": 1.0,
+   "forecastAcc": 0.9529,
    "saltyS": 0,
    "saltyF": 78510,
-   "usableS": 49.75,
+   "usableS": 2262.75,
    "usableF": 184.5,
-   "falseTrips": 1
+   "falseTrips": 0
+  },
+  {
+   "site": "380356122023701",
+   "name": "SUISUN BAY A CHANNEL MARKER 16 NR PORT CHICAGO CA",
+   "freshFrac": 0.2164,
+   "forecastAcc": 0.9669,
+   "saltyS": 0,
+   "saltyF": 58822,
+   "usableS": 3168.25,
+   "usableF": 461.25,
+   "falseTrips": 21
   },
   {
    "site": "380631122032201",
    "name": "GRIZZLY BAY A SUISUN SLOUGH NR AVON CA",
    "freshFrac": 0.1842,
-   "forecastAcc": 1.0,
+   "forecastAcc": 0.9688,
    "saltyS": 0,
    "saltyF": 72122,
-   "usableS": 49.75,
+   "usableS": 2962.0,
    "usableF": 1248.75,
-   "falseTrips": 1
+   "falseTrips": 0
   }
  ]
 }
